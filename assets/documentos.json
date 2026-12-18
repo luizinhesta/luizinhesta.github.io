@@ -1,4 +1,9 @@
 {
+  "categories": {},
+  "category_lists": [
+    "Containers"
+  ],
+  "category_status": "ok",
   "featured": [
     "Amazon-Route-53-na-pratica",
     "Amazon-Data-Firehose",
@@ -561,5 +566,5 @@
       "pushed_at": "2026-03-01T23:40:48Z"
     }
   },
-  "version": 1
+  "version": 2
 }
