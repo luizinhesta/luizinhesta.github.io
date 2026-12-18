@@ -1,7 +1,240 @@
 {
-  "categories": {},
+  "categories": {
+    "AWS-Backup": [
+      "Storage"
+    ],
+    "AWS-Certificate-Manager": [
+      "Security"
+    ],
+    "AWS-Cloud-Trail": [
+      "Observabilidade",
+      "Security"
+    ],
+    "AWS-Elastic-Beanstalk": [
+      "Containers",
+      "DevOps"
+    ],
+    "AWS-KMS": [
+      "Security"
+    ],
+    "AWS-Network-Load-Balancer": [
+      "Networking"
+    ],
+    "AWS-Organizations-na-Pratica": [
+      "Cloud AWS",
+      "Security"
+    ],
+    "AWS-Secrets-Manager": [
+      "Security"
+    ],
+    "AWS-Step-Functions": [
+      "Serverless"
+    ],
+    "AWS-Storage-Gateway": [
+      "Storage"
+    ],
+    "AWS-Systems-Manager": [
+      "DevOps",
+      "Security"
+    ],
+    "AWS-Transfer-Family-Chave-SSH": [
+      "Security",
+      "Storage"
+    ],
+    "AWS-Transfer-Family_-_Lambda-Secrets-Manager": [
+      "Security",
+      "Storage"
+    ],
+    "AWS-Trusted-Advisor": [
+      "Cloud AWS"
+    ],
+    "AWS-VPC-Endpoints": [
+      "Networking",
+      "Security"
+    ],
+    "AWS-VPN-Site-to-Site-para-PfSense": [
+      "Networking"
+    ],
+    "AWS-WAF-com-APIGateway": [
+      "Security"
+    ],
+    "AWS-WAF-com-Application-Load-Balancer": [
+      "Security"
+    ],
+    "AWS-WAF-com-CloudFront": [
+      "Security"
+    ],
+    "AWS-Well-Architected-Tool": [
+      "Cloud AWS"
+    ],
+    "Amazon-APIGateway": [
+      "Serverless"
+    ],
+    "Amazon-Aurora-Resilience": [
+      "Databases"
+    ],
+    "Amazon-Bedrock-Chat-IA": [
+      "Inteligência Artificial"
+    ],
+    "Amazon-CloudFront": [
+      "Networking",
+      "Security"
+    ],
+    "Amazon-CloudWatch": [
+      "Observabilidade"
+    ],
+    "Amazon-CloudWatch-2": [
+      "Observabilidade"
+    ],
+    "Amazon-CloudWatch-3": [
+      "Observabilidade"
+    ],
+    "Amazon-Cognito": [
+      "Security"
+    ],
+    "Amazon-Data-Firehose": [
+      "Serverless",
+      "Storage"
+    ],
+    "Amazon-DynamoDB": [
+      "Databases"
+    ],
+    "Amazon-DynamoDB-Recovery": [
+      "Databases"
+    ],
+    "Amazon-ECR": [
+      "Containers"
+    ],
+    "Amazon-ECS": [
+      "Containers"
+    ],
+    "Amazon-ElastiCache": [
+      "Databases"
+    ],
+    "Amazon-EventBridge": [
+      "Serverless"
+    ],
+    "Amazon-Inspector": [
+      "Security"
+    ],
+    "Amazon-Kinesis-Data-Streams": [
+      "Serverless"
+    ],
+    "Amazon-Lambda": [
+      "Serverless"
+    ],
+    "Amazon-RDS": [
+      "Databases",
+      "Security"
+    ],
+    "Amazon-RDS-Resilience": [
+      "Databases"
+    ],
+    "Amazon-Route-53-na-pratica": [
+      "Networking"
+    ],
+    "Amazon-Route53-AWSCertificateManager": [
+      "Networking",
+      "Security"
+    ],
+    "Amazon-S3-Armazenamento": [
+      "Security",
+      "Storage"
+    ],
+    "Amazon-S3-Cofre-de-documentos-Seguro": [
+      "Security",
+      "Storage"
+    ],
+    "Amazon-SNS": [
+      "Serverless"
+    ],
+    "Amazon-SNS-2": [
+      "Serverless"
+    ],
+    "Amazon-SQS": [
+      "Serverless"
+    ],
+    "Amazon-SQS-2": [
+      "Serverless"
+    ],
+    "Amazon_RDS_e_AWS_Backup": [
+      "Databases",
+      "Storage"
+    ],
+    "IAM-Roles-VS-Policies": [
+      "Security"
+    ],
+    "Pipeline-CI-CD-Jenkins-e-Docker": [
+      "Containers",
+      "DevOps"
+    ],
+    "Projeto-CloudTreinamentoMeuSite": [
+      "Containers",
+      "DevOps"
+    ],
+    "aws-delivery-online": [
+      "Cloud AWS",
+      "DevOps"
+    ],
+    "aws-delivery-online-Project2": [
+      "Containers",
+      "DevOps"
+    ],
+    "aws-zabbix-grafana": [
+      "DevOps",
+      "Observabilidade"
+    ],
+    "git-branch-codecommit": [
+      "DevOps"
+    ],
+    "git-repositorio-local": [
+      "DevOps"
+    ],
+    "github-inicio": [
+      "DevOps"
+    ],
+    "iac-infrastructure-as-code": [
+      "DevOps"
+    ],
+    "infrastructure-as-code-filmes-aws": [
+      "DevOps"
+    ],
+    "terraform-modulo-01-primeiro-site": [
+      "DevOps"
+    ],
+    "terraform-modulo-02-cloudfront": [
+      "DevOps",
+      "Networking"
+    ],
+    "terraform-modulo-03-variables": [
+      "DevOps"
+    ],
+    "terraform-modulo-04-state-drift": [
+      "DevOps"
+    ],
+    "terraform-modulo-05-ec2-dashboard": [
+      "DevOps",
+      "Compute"
+    ],
+    "terraform-modulo-06-cloud-gallery": [
+      "DevOps"
+    ],
+    "zabbix-codigo-status-http": [
+      "Observabilidade"
+    ]
+  },
   "category_lists": [
-    "Containers"
+    "Cloud AWS",
+    "Containers",
+    "Databases",
+    "DevOps",
+    "Inteligência Artificial",
+    "Networking",
+    "Observabilidade",
+    "Security",
+    "Serverless",
+    "Storage",
+    "Compute"
   ],
   "category_status": "ok",
   "featured": [
