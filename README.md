@@ -12,6 +12,26 @@ Portal estático de Luiz Inhesta, hospedado em GitHub Pages, sem banco de dados 
 - Até nove cards por página; os documentos e as imagens são carregados somente quando necessários.
 - O índice de caminhos dos arquivos é gerado pelo workflow de sincronização.
 
+## Categorias escolhidas no GitHub
+
+Crie listas **públicas** de estrelas em [Stars](https://github.com/luizinhesta?tab=stars) com os seguintes nomes:
+
+- Cloud AWS
+- Containers
+- Databases
+- DevOps
+- Inteligência Artificial
+- Networking
+- Observabilidade
+- Security
+- Serverless
+- Storage
+- Compute
+
+Marque cada repositório nas listas desejadas pelo menu da estrela. O filtro de categorias e o texto abaixo da capa usam a seleção das listas; projetos em várias listas aparecem em cada filtro, sem duplicar o card. Artigos, implantações e arquiteturas herdam as categorias do seu repositório. Depois que pelo menos uma lista de categoria for criada, repositórios sem categoria serão exibidos como **Sem categoria**; enquanto nenhuma existir, mantém-se a classificação automática anterior. As listas Inspiração, My stack e Future ideas não são tratadas como categorias. Em caso de indisponibilidade na leitura, apenas categorias confirmadas são mostradas.
+
+As listas são consultadas pelo mesmo workflow dos destaques, a cada 15 minutos (sujeito aos atrasos de agendamento do GitHub). Nenhuma lista precisa ser preenchida com repositórios privados.
+
 ## Destaques
 
 No GitHub, marque até quatro repositórios próprios e públicos na lista de estrelas **Inspiração** (Inspiration). A automação consulta a lista pública, mantém só projetos públicos da conta e seleciona os quatro primeiros da ordem exibida pela lista. Não utiliza estrelas fora dessa lista. Não havendo destaques públicos, o carrossel é ocultado.

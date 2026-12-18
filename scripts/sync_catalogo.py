@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera apenas caminhos de documentos e destaques de repositórios públicos."""
+"""Gera caminhos de documentos, destaques e categorias de repositórios públicos."""
 import json, os, re, urllib.request, urllib.parse, urllib.error, unicodedata, sys
 from html.parser import HTMLParser
 from pathlib import Path
@@ -8,6 +8,7 @@ OWNER = "luizinhesta"
 OUT = Path("assets/documentos.json")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 USER_AGENT = "InhestaPublicCatalog/1.0"
+CATEGORIES = ["Cloud AWS","Containers","Databases","DevOps","Inteligência Artificial","Networking","Observabilidade","Security","Serverless","Storage","Compute"]
 
 def request(url, api=False):
     headers = {"User-Agent": USER_AGENT}
@@ -137,6 +138,79 @@ def find_featured(repos):
             continue
     raise RuntimeError("Lista pública Inspiração não encontrada ou indisponível.")
 
+
+def list_key(value):
+    return re.sub(r"[^a-z0-9]+", "-", norm(urllib.parse.unquote(value))).strip("-")
+
+def category_paths(links):
+    """Reconhece os nomes públicos das listas, inclusive com acentos ou emojis."""
+    keys = {list_key(c): c for c in CATEGORIES}
+    prefix = f"/stars/{OWNER}/lists/".lower()
+    found = {}
+    for href, text, _ in links:
+        path = urllib.parse.urlsplit(href).path.rstrip("/")
+        if not path.lower().startswith(prefix):
+            continue
+        slug = list_key(path.rsplit("/", 1)[-1])
+        title = list_key(text)
+        # O link pode conter a contagem de repositórios logo após o nome.
+        title = re.sub(r"-\d+-(?:repositories|repository|repositorios|repositorio)$", "", title)
+        name = keys.get(title) or keys.get(slug)
+        if name:
+            found[name] = path
+    return found
+
+def all_list_repos(path, allowed):
+    """Lê toda a lista, seguindo a paginação pública quando existir."""
+    url = "https://github.com" + path
+    visited, names = set(), []
+    for _ in range(30):
+        if url in visited:
+            raise RuntimeError("Paginação circular")
+        visited.add(url)
+        html, actual = request(url)
+        actual_url = urllib.parse.urlsplit(actual)
+        if actual_url.netloc != "github.com" or actual_url.path.rstrip("/") != path.rstrip("/"):
+            raise RuntimeError("Lista pública indisponível")
+        links = parse_links(html)
+        for name in featured_names(links, allowed):
+            if name not in names:
+                names.append(name)
+        candidates = [urllib.parse.urljoin(actual, h) for h, t, rel in links
+                      if ("next" in rel.lower().split() or norm(t.strip()) in ("next", "proxima", "proximo", "next page"))]
+        next_urls = [u for u in candidates if urllib.parse.urlsplit(u).netloc == "github.com"
+                     and urllib.parse.urlsplit(u).path.rstrip("/") == path.rstrip("/")
+                     and any(k in urllib.parse.parse_qs(urllib.parse.urlsplit(u).query)
+                             for k in ("page", "after", "cursor"))]
+        if not next_urls:
+            return names
+        url = next_urls[0]
+    raise RuntimeError("Limite de paginação excedido")
+
+def find_categories(repos):
+    allowed = {r["name"].lower(): r["name"] for r in repos}
+    mapping = {}
+    try:
+        html, _ = request(f"https://github.com/{OWNER}?tab=stars")
+        paths = category_paths(parse_links(html))
+    except (urllib.error.URLError, TimeoutError) as exc:
+        print(f"Categorias indisponíveis: {type(exc).__name__}", file=sys.stderr)
+        return {}, "unavailable", []
+    if not paths:
+        return {}, "not_configured", []
+    synced = []
+    for category in CATEGORIES:
+        if category not in paths:
+            continue
+        try:
+            names = all_list_repos(paths[category], allowed)
+            for name in names:
+                mapping.setdefault(name, []).append(category)
+            synced.append(category)
+        except (RuntimeError, urllib.error.URLError, TimeoutError) as exc:
+            print(f"Categoria {category} indisponível: {type(exc).__name__}", file=sys.stderr)
+    return mapping, "ok" if len(synced) == len(paths) else "partial", synced
+
 def main():
     try:
         previous = json.loads(OUT.read_text(encoding="utf-8"))
@@ -166,10 +240,12 @@ def main():
         print(str(exc), file=sys.stderr)
         # Não publica uma seleção desatualizada se não confirmar a lista.
         featured, status = [], "unavailable"
-    result = {"version": 1, "featured": [n for n in featured if n in allowed][:4], "featured_status": status, "repos": index}
+    categories, category_status, category_lists = find_categories(repos)
+    result = {"version": 2, "featured": [n for n in featured if n in allowed][:4], "featured_status": status,
+              "categories": categories, "category_status": category_status, "category_lists": category_lists, "repos": index}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    print(f"Índice: {len(index)} repositórios públicos; {len(result['featured'])} destaques. Lista: {status}.")
+    print(f"Índice: {len(index)} repositórios públicos; {len(result['featured'])} destaques. Lista: {status}. Categorias: {category_status} ({len(categories)} projetos; {len(category_lists)} listas).")
 
 if __name__ == "__main__":
     main()

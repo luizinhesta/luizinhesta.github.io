@@ -6,6 +6,19 @@
  const typeLabels={projeto:"Projeto",artigo:"Artigo",implantacao:"Implantação",arquitetura:"Arquitetura"};
  let entries=[], activeType="todos", currentPage=1, publicProjects=[], documentEntries=[], discoveryPending=false;
  const PAGE_SIZE=9;
+ const categoryNames=["Cloud AWS","Containers","Databases","DevOps","Inteligência Artificial","Networking","Observabilidade","Security","Serverless","Storage","Compute"];
+ const categoriesOf=p=>p.categorias||[p.categoria];
+ function applyManualCategories(manifest){
+   // Até a criação da primeira lista, conserva a classificação anterior.
+   // Após isso, somente a seleção manual determina a categoria.
+   if(!manifest?.category_status||manifest.category_status==="not_configured")return;
+   const mapped=manifest.categories||{};
+   for(const project of publicProjects){
+     const names=Array.isArray(mapped[project.repositorio])?mapped[project.repositorio].filter(n=>categoryNames.includes(n)):[];
+     project.categorias=names.length?[...new Set(names)]:["Sem categoria"];
+     project.categoria=project.categorias.join(" · ");
+   }
+ }
  const normalized=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
  function element(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
  function safeUrl(value){try{let u=new URL(value);return u.protocol==="https:"?u.href:null}catch{return null}}
@@ -205,7 +218,7 @@
    useDetails(cover,p,titleLink,description,footerLink);return article;
  }
  function fillCategories(){
-   const old=category.value;category.replaceChildren(new Option("Todas as categorias","todos"));[...new Set(entries.map(p=>p.categoria))].sort((a,b)=>a.localeCompare(b)).forEach(c=>category.add(new Option(c,c)));if([...category.options].some(o=>o.value===old))category.value=old;
+   const old=category.value;category.replaceChildren(new Option("Todas as categorias","todos"));[...new Set([...categoryNames,...entries.flatMap(categoriesOf)])].sort((a,b)=>a.localeCompare(b,"pt-BR")).forEach(c=>category.add(new Option(c,c)));if([...category.options].some(o=>o.value===old))category.value=old;
  }
 
  function renderPagination(total){
@@ -230,7 +243,7 @@
 
  function render(){
    const q=normalized(search.value.trim()), cat=category.value;
-   const found=entries.filter(p=>(activeType==="todos"?(p.tipo==="projeto"||p.tipo==="arquitetura"):activeType===p.tipo)&&(cat==="todos"||cat===p.categoria)&&(!q||normalized([p.repositorio,p.titulo,p.descricao,p.readmeTitle,p.readmeSummary,p.categoria,...(p.tags||[])].join(" ")).includes(q)));
+   const found=entries.filter(p=>(activeType==="todos"?(p.tipo==="projeto"||p.tipo==="arquitetura"):activeType===p.tipo)&&(cat==="todos"||categoriesOf(p).includes(cat))&&(!q||normalized([p.repositorio,p.titulo,p.descricao,p.readmeTitle,p.readmeSummary,p.categoria,...(p.tags||[])].join(" ")).includes(q)));
    currentPage=Math.max(1,Math.min(currentPage,Math.ceil(found.length/PAGE_SIZE)||1));
    const start=(currentPage-1)*PAGE_SIZE,end=Math.min(start+PAGE_SIZE,found.length);
    if(coverObserver)coverObserver.disconnect();
@@ -379,8 +392,7 @@
        const data=await res.json();if(!Array.isArray(data))throw new Error("Resposta inesperada");aggregate.push(...data);if(data.length<100)break;
      }
      for(const repo of aggregate){const project=toPublication(repo);if(project){repositoryMeta.set(repo.name.toLowerCase(),repo);publicProjects.push(project);}}
-     updateEntries();
-     const manifest=await loadManifest();setHighlights(manifest);
+     const manifest=await loadManifest();applyManualCategories(manifest);setHighlights(manifest);
      let remaining=[];
      for(const repo of repositoryMeta.values()){
        const item=manifest?.repos?.[repo.name];
