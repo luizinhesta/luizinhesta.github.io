@@ -16,7 +16,7 @@ Portal estático de Luiz Inhesta, hospedado em GitHub Pages, sem banco de dados 
 
 No GitHub, marque até quatro repositórios próprios e públicos na lista de estrelas **Inspiração** (Inspiration). A automação consulta a lista pública, mantém só projetos públicos da conta e seleciona os quatro primeiros da ordem exibida pela lista. Não utiliza estrelas fora dessa lista. Não havendo destaques públicos, o carrossel é ocultado.
 
-O workflow **Sincronizar catálogo público** roda de hora em hora e pode ser executado manualmente na aba Actions. Não requer token pessoal; o token temporário do workflow é usado apenas no runner para gerar o índice. O navegador não recebe credenciais. A leitura da lista de estrelas usa a página pública do GitHub, pois não há uma API de listas de estrelas documentada. Se o GitHub mudar o HTML ou ocultar a lista, a sincronização pode precisar de ajuste.
+O workflow **Sincronizar catálogo público** roda a cada 15 minutos e pode ser executado manualmente na aba Actions. Não requer token pessoal; o token temporário do workflow é usado apenas no runner para gerar o índice. O navegador não recebe credenciais. A leitura da lista de estrelas usa a página pública do GitHub, pois não há uma API de listas de estrelas documentada. Se o GitHub mudar o HTML ou ocultar a lista, a sincronização pode precisar de ajuste.
 
 Se quiser disponibilizar um link direto para uma aplicação em execução na AWS, preencha `linksAplicacoes` em `assets/catalogo.js` com o nome exato do repositório e a URL HTTPS da aplicação.
 
