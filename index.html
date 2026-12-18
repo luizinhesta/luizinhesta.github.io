@@ -6,9 +6,9 @@
 <meta name="description" content="Projetos práticos, arquiteturas e artigos técnicos sobre AWS, cloud computing e DevOps por Luiz Inhesta.">
 <meta name="theme-color" content="#172e35">
 <title>Cloud na prática | Luiz Inhesta</title>
-<link rel="stylesheet" href="./assets/styles.css">
+<link rel="stylesheet" href="./assets/styles.css?v=3">
 <script src="./assets/catalogo.js" defer></script>
-<script src="./assets/app.js" defer></script>
+<script src="./assets/app.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -67,6 +67,7 @@
     </div>
     <div class="catalog-status"><span id="result-count" role="status" aria-live="polite">Carregando publicações...</span><span id="sync-status"></span></div>
     <div id="catalog" class="cards"></div>
+    <div id="pagination" class="pagination" role="navigation" aria-label="Paginação das publicações" hidden></div>
     <div id="empty" class="empty" hidden><h3>Nenhuma publicação encontrada</h3><p>Tente outro termo ou ajuste os filtros.</p><button id="clear-filters" class="outline-button">Limpar filtros</button></div>
     <noscript><p>Ative o JavaScript para usar os filtros. <a href="https://github.com/luizinhesta?tab=repositories">Veja os repositórios públicos no GitHub.</a></p></noscript>
   </section>

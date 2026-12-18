@@ -4,7 +4,8 @@
  const $=id=>document.getElementById(id);
  const catalog=$("catalog"), search=$("search"), category=$("category"), empty=$("empty");
  const typeLabels={projeto:"Projeto",artigo:"Artigo",arquitetura:"Arquitetura"};
- let entries=[...config.publicacoes], activeType="todos";
+ let entries=[...config.publicacoes], activeType="todos", currentPage=1;
+ const PAGE_SIZE=6;
  const normalized=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
  function element(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
  function safeUrl(value){try{let u=new URL(value);return u.protocol==="https:"?u.href:null}catch{return null}}
@@ -80,22 +81,81 @@
    const bytes=Uint8Array.from(atob(data.content.replace(/\s/g,"")),c=>c.charCodeAt(0));
    return {text:new TextDecoder().decode(bytes),path:data.path};
  }
- function getReadmeCovers(repo){
-   const cacheKey="inhesta:readme-cover:v1:"+config.usuarioGithub+"/"+repo.name+":"+(repo.default_branch||"main")+":"+(repo.pushed_at||"");
+
+ // Extrai o título e o primeiro parágrafo de apresentação sem interpretar HTML do README.
+ function readmeText(markdown){
+   const clean=markdown
+     .replace(/^---\r?\n[\s\S]*?\r?\n---[ \t]*(?:\r?\n|$)/,"")
+     .replace(/<!--[\s\S]*?-->/g,"")
+     .replace(/^[ \t]{0,3}(\x60{3,}|~{3,})[^\n]*\n[\s\S]*?^[ \t]{0,3}\1[ \t]*(?:\n|$)/gm,"\n")
+     .replace(/<(script|style|table|details|picture|svg|pre)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,"\n");
+   function plain(value){
+     const s=String(value||"")
+       .replace(/<img\b[^>]*>/gi,"")
+       .replace(/!\[[^\]\n]*\]\(\s*(?:<[^>\n]+>|(?:\\.|[^\s()\\]|\([^()\n]*\))+)(?:\s+(?:"[^"]*"|'[^']*'|\([^)]*\)))?\s*\)/g,"")
+       .replace(/!\[[^\]\n]*\](?:\[[^\]\n]*\])?/g,"")
+       .replace(/\[([^\]\n]*)\]\((?:<[^>\n]+>|(?:[^()\n]|\([^()\n]*\))*)\)/g,"$1")
+       .replace(/\[([^\]\n]+)\]\[[^\]\n]*\]/g,"$1")
+       .replace(/<br\s*\/?>/gi," ")
+       .replace(/<[^>]+>/g," ")
+       .replace(/\*\*|__|~~|\x60/g,"")
+       .replace(/(^|\s)[*_]([^\n]+?)[*_](?=\s|[.,;:!?]|$)/g,"$1$2");
+     return unescapeImage(s).replace(/&nbsp;|&#160;/gi," ").replace(/\s+/g," ").trim();
+   }
+   const headings=[];
+   for(const m of clean.matchAll(/^[ \t]{0,3}(#{1,6})[ \t]+(.+?)[ \t]*#*[ \t]*$/gm)){
+     headings.push({level:m[1].length,title:plain(m[2]),index:m.index,end:m.index+m[0].length});
+   }
+   for(const m of clean.matchAll(/^[ \t]{0,3}([^\n#<][^\n]*)\r?\n[ \t]{0,3}(={2,}|-{2,})[ \t]*$/gm)){
+     if(!/^[ \t]*[-*_|>]/.test(m[1]))headings.push({level:m[2][0]==="="?1:2,title:plain(m[1]),index:m.index,end:m.index+m[0].length});
+   }
+   for(const m of clean.matchAll(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1\s*>/gi)){
+     headings.push({level:Number(m[1]),title:plain(m[2]),index:m.index,end:m.index+m[0].length});
+   }
+   headings.sort((a,b)=>a.index-b.index);
+   const heading=headings.find(h=>h.level===1&&h.title)||headings.find(h=>h.title);
+   let body=clean.slice(heading?heading.end:0)
+     .replace(/<h[1-6]\b[^>]*>[\s\S]*?<\/h[1-6]\s*>/gi,"\n\n")
+     .replace(/<\/?(?:p|div|section|blockquote)\b[^>]*>/gi,"\n\n");
+   const paragraphs=[];
+   let lines=[];
+   const flush=()=>{const value=plain(lines.join(" "));if(value)paragraphs.push(value);lines=[];};
+   for(const line of body.split(/\r?\n/)){
+     if(!line.trim()||/^[ \t]{0,3}(?:#{1,6}\s|[-*_]{3,}\s*$|[=-]{2,}\s*$|\[[^\]]+\]:|(?:[-+*]|\d+[.)])\s|[|]|!\[[^\]]*\]\s*$|<img\b)/i.test(line)){flush();continue;}
+     if(/^[ \t]{0,3}<[^>]+>[ \t]*$/.test(line)){flush();continue;}
+     lines.push(line.replace(/^[ \t]*>[ \t]?/,""));
+   }
+   flush();
+   const summary=paragraphs.find(p=>p.length>=16&&p.split(/\s+/).length>=3&&!/^(?:https?:\/\/|sumário\b|table of contents\b|índice\b|contents\b)/i.test(p))||"";
+   const limit=(s,n)=>s.length>n?s.slice(0,n-1).replace(/\s+\S*$/,"").trimEnd()+"…":s;
+   return {title:limit(heading?.title||"",220),summary:limit(summary,360)};
+ }
+
+ function getReadmeDetails(repo){
+   const cacheKey="inhesta:readme-details:v2:"+config.usuarioGithub+"/"+repo.name+":"+(repo.default_branch||"main")+":"+(repo.pushed_at||"");
    if(coverPromises.has(cacheKey))return coverPromises.get(cacheKey);
    const promise=queueCover(async()=>{
-     try{const cached=JSON.parse(localStorage.getItem(cacheKey));if(cached&&Date.now()<cached.expires&&Array.isArray(cached.images))return cached.images;}catch{}
+     try{const cached=JSON.parse(localStorage.getItem(cacheKey));if(cached&&Date.now()<cached.expires&&Array.isArray(cached.images)&&typeof cached.title==="string"&&typeof cached.summary==="string")return cached;}catch{}
      const readme=await fetchReadme(repo);
      const images=readme?readmeImages(readme.text).map(image=>({url:resolveReadmeImage(image.src,repo,readme.path),alt:image.alt})).filter(image=>image.url).slice(0,8):[];
-     try{localStorage.setItem(cacheKey,JSON.stringify({expires:Date.now()+(images.length?24:2)*3600000,images}));}catch{}
-     return images;
-   }).catch(()=>[]);
+     const info={...(readme?readmeText(readme.text):{title:"",summary:""}),images};
+     try{localStorage.setItem(cacheKey,JSON.stringify({...info,expires:Date.now()+(info.title||info.summary||images.length?24:2)*3600000}));}catch{}
+     return info;
+   }).catch(()=>({title:"",summary:"",images:[]}));
    coverPromises.set(cacheKey,promise);return promise;
  }
- function useReadmeCover(cover,p){
+ function useReadmeDetails(cover,p,titleLink,description){
    const repo=p.tipo==="projeto"&&p.repositorio&&repositoryMeta.get(p.repositorio.toLowerCase());
    if(!repo)return;
-   const job=()=>getReadmeCovers(repo).then(images=>{
+   const job=()=>{
+     if(!cover.isConnected)return;
+     return getReadmeDetails(repo).then(info=>{
+     if(info.title)p.readmeTitle=info.title;
+     if(info.summary)p.readmeSummary=info.summary;
+     if(!cover.isConnected)return;
+     if(info.title){titleLink.textContent=info.title;titleLink.title=info.title;}
+     if(info.summary){description.textContent=info.summary;description.title=info.summary;}
+     const images=info.images;
      const tryImage=index=>{
        if(!cover.isConnected||index>=images.length)return;
        const candidate=images[index],url=safeUrl(candidate.url);
@@ -107,9 +167,10 @@
        img.src=url;
      };
      tryImage(0);
-   });
+     });
+   };
    if(coverObserver){coverJobs.set(cover,job);coverObserver.observe(cover);}
-   else job();
+   else Promise.resolve().then(job);
  }
 
  function makeCard(p){
@@ -121,36 +182,62 @@
      const graphic=element("div","cover-graphic");graphic.setAttribute("role","img");graphic.setAttribute("aria-label","Replicação bidirecional entre us-east-1 e sa-east-1");
      const regions=element("div","regions");regions.append(element("span","","us-east-1"),element("span","region-arrow","⇄"),element("span","","sa-east-1"));graphic.append(regions,element("small","graphic-caption","Active–active"));cover.append(graphic);
    }else{
-     const graphic=element("div","cover-graphic repo-graphic");graphic.append(element("small","graphic-caption","Amazon Web Services"),element("strong","",p.categoria));cover.append(graphic);
+     const graphic=element("div","cover-graphic repo-graphic");graphic.append(element("small","graphic-caption","Amazon Web Services"));if(!p.repositorio)graphic.append(element("strong","",p.categoria));cover.append(graphic);
    }
    cover.append(element("span","cover-label",typeLabels[p.tipo]||"Projeto"));
+   if(p.tipo==="projeto"&&p.repositorio){const name=element("div","repo-name",p.repositorio);name.title=p.repositorio;cover.append(name);}
    const content=element("div","card-content");
-   const h=element("h3");h.append(link(p.url,p.titulo));
-   content.append(element("div","card-category",p.categoria),h,element("p","description",p.descricao));
-   const tags=element("div","tags");(p.tags||[]).slice(0,4).forEach(t=>tags.append(element("span","",t)));
+   const h=element("h3"),titleLink=link(p.url,p.readmeTitle||p.titulo);titleLink.title=p.readmeTitle||p.titulo;h.append(titleLink);
+   const description=element("p","description",p.readmeSummary||p.descricao);description.title=p.readmeSummary||p.descricao;
+   content.append(element("div","card-category",p.categoria),h,description);
    const foot=element("div","card-footer");foot.append(element("span","",p.origem||"GitHub"),link(p.url,p.tipo==="artigo"?"Ler artigo ↗":p.tipo==="arquitetura"?"Ver detalhes ↗":"Ver projeto ↗"));
-   content.append(tags,foot);article.append(cover,content);useReadmeCover(cover,p);return article;
+   content.append(foot);article.append(cover,content);useReadmeDetails(cover,p,titleLink,description);return article;
  }
  function fillCategories(){
    const old=category.value;category.replaceChildren(new Option("Todas as categorias","todos"));[...new Set(entries.map(p=>p.categoria))].sort((a,b)=>a.localeCompare(b)).forEach(c=>category.add(new Option(c,c)));if([...category.options].some(o=>o.value===old))category.value=old;
  }
+
+ function renderPagination(total){
+   const pagination=$("pagination"),pages=Math.max(1,Math.ceil(total/PAGE_SIZE));
+   pagination.replaceChildren();pagination.hidden=pages<2;
+   if(pages<2)return;
+   const button=(label,page,disabled=false,current=false,aria="")=>{
+     const b=element("button","pagination-button"+(current?" active":""),label);b.type="button";b.disabled=disabled;
+     if(current)b.setAttribute("aria-current","page");if(aria)b.setAttribute("aria-label",aria);
+     b.addEventListener("click",()=>{currentPage=page;render();$("publicacoes").scrollIntoView({behavior:"smooth",block:"start"});});
+     return b;
+   };
+   pagination.append(button("← Anterior",currentPage-1,currentPage===1,false,"Página anterior"));
+   const numbers=pages<=7?Array.from({length:pages},(_,i)=>i+1):[...new Set([1,pages,currentPage-1,currentPage,currentPage+1].filter(n=>n>=1&&n<=pages))].sort((a,b)=>a-b);
+   let last=0;
+   for(const n of numbers){
+     if(last&&n-last>1)pagination.append(element("span","pagination-ellipsis","…"));
+     pagination.append(button(String(n),n,false,n===currentPage,"Página "+n));last=n;
+   }
+   pagination.append(button("Próxima →",currentPage+1,currentPage===pages,false,"Próxima página"));
+ }
+
  function render(){
    const q=normalized(search.value.trim()), cat=category.value;
-   const found=entries.filter(p=>(activeType==="todos"||activeType===p.tipo)&&(cat==="todos"||cat===p.categoria)&&(!q||normalized([p.titulo,p.descricao,p.categoria,...(p.tags||[])].join(" ")).includes(q)));
+   const found=entries.filter(p=>(activeType==="todos"||activeType===p.tipo)&&(cat==="todos"||cat===p.categoria)&&(!q||normalized([p.repositorio,p.titulo,p.descricao,p.readmeTitle,p.readmeSummary,p.categoria,...(p.tags||[])].join(" ")).includes(q)));
+   currentPage=Math.max(1,Math.min(currentPage,Math.ceil(found.length/PAGE_SIZE)||1));
+   const start=(currentPage-1)*PAGE_SIZE,end=Math.min(start+PAGE_SIZE,found.length);
    if(coverObserver)coverObserver.disconnect();
-   catalog.replaceChildren(...found.map(makeCard));empty.hidden=!!found.length;
-   $("result-count").textContent=found.length+(found.length===1?" publicação":" publicações");
+   catalog.replaceChildren(...found.slice(start,end).map(makeCard));empty.hidden=!!found.length;
+   $("result-count").textContent=found.length?`${start+1}–${end} de ${found.length} ${found.length===1?"publicação":"publicações"}`:"0 publicações";
+   renderPagination(found.length);
    document.querySelectorAll(".tab").forEach(b=>{const selected=b.dataset.type===activeType;b.classList.toggle("active",selected);b.setAttribute("aria-pressed",String(selected))});
    document.querySelectorAll(".nav-link[data-view]").forEach(a=>{const selected=a.dataset.view===activeType;a.classList.toggle("current",selected);if(selected)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  }
- function setType(t){activeType=t;category.value="todos";search.value="";render();}
+ function setType(t){activeType=t;currentPage=1;category.value="todos";search.value="";render();}
  function applyHash(){
    if(location.hash==="#projetos"){setType("projeto");$("publicacoes").scrollIntoView();}
    else if(location.hash==="#artigos"){setType("artigo");$("publicacoes").scrollIntoView();}
    else if(location.hash==="#inicio")setType("todos");
  }
  document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>setType(b.dataset.type)));
- search.addEventListener("input",render);category.addEventListener("change",render);
+ const resetPage=()=>{currentPage=1;render();};
+ search.addEventListener("input",resetPage);category.addEventListener("change",resetPage);
  $("clear-filters").addEventListener("click",()=>setType("todos"));
  const toggle=$("menu-toggle"),nav=$("main-nav");toggle.addEventListener("click",()=>{const open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open))});
  nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");toggle.setAttribute("aria-expanded","false");if(a.dataset.view){setType(a.dataset.view);if(a.dataset.view!=="todos")$("publicacoes").scrollIntoView();}}));

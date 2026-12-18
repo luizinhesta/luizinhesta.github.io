@@ -4,3 +4,27 @@
 @media(max-width:740px){.shell{width:calc(100% - 32px)}.header-inner{height:auto;min-height:70px;flex-wrap:wrap;gap:12px;padding-block:14px}.brand{font-size:31px}.brand small{font-size:7px;margin-top:8px}.menu-toggle{display:inline-flex;border:1px solid #b9c4bf;border-radius:6px;padding:7px 11px;align-items:center;gap:8px;color:var(--ink);background:transparent;margin-left:auto;font-size:12px;font-weight:700}.header-github{padding:7px 10px;font-size:12px}nav{display:none;order:4;margin:0;width:100%;padding:8px 0;flex-wrap:wrap;gap:22px}nav.open{display:flex}.nav-link.current:after{bottom:-4px}.page-intro{padding:30px 0 24px;display:block}.intro-text{font-size:16px}.intro-link{margin-top:12px}.feature{grid-template-columns:1fr}.feature-copy{padding:24px}.feature h2{font-size:45px}.feature-image{height:200px;background:linear-gradient(180deg,var(--dark),transparent 28%),url('./global-tables.webp') center 55%/cover}.feature-tags{margin-top:19px}.publication-section{padding-top:34px}.section-heading{align-items:start;flex-direction:column;gap:8px}.section-heading h2,.about h2{font-size:28px}.catalog-toolbar{flex-direction:column;align-items:stretch;gap:10px}.controls{justify-content:stretch}.search{flex:1;width:auto}select{max-width:150px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card h3{font-size:18px}.about{gap:17px;align-items:flex-start}.author-monogram{width:74px;font-size:30px}.footer-inner{align-items:flex-start;flex-wrap:wrap;gap:12px}}
 @media(max-width:480px){.cards{grid-template-columns:1fr}.cover{height:190px}.card h3{font-size:22px}.header-github span{margin-left:3px}.feature h2{font-size:42px}.feature-actions{gap:12px}.controls{flex-wrap:wrap}.search{min-width:150px}.tab{padding:7px 9px;font-size:12px}.catalog-status{align-items:start;flex-direction:column;gap:1px}.footer-inner{flex-direction:column}.about-copy p:not(.eyebrow){font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+
+
+/* Catálogo compacto: no máximo 6 cards por página; 3 colunas em desktop. */
+.publication-section .cards{align-items:stretch;gap:16px}
+.publication-section .cover{height:142px}
+.publication-section .cover-label{top:10px;left:12px;z-index:2}
+.publication-section .repo-graphic{padding:42px 15px 44px;justify-content:center}
+.publication-section .repo-graphic .graphic-caption{font-size:10px;letter-spacing:1.4px}
+.repo-name{position:absolute;left:0;right:0;bottom:0;z-index:1;color:#fff;background:linear-gradient(180deg,rgba(13,35,42,.8),#0f303b);font-weight:750;font-size:14px;line-height:1.25;padding:9px 13px;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;max-height:54px;text-shadow:0 1px 2px #102b35}
+.publication-section .card-content{padding:14px 15px 12px;min-width:0}
+.publication-section .card-category{margin-bottom:6px}
+.publication-section .card h3{font-size:17px;line-height:1.3;margin-bottom:6px;min-height:2.6em}
+.publication-section .card h3 a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.publication-section .description{font-size:13px;line-height:1.5;min-height:3em;max-height:3em;margin-bottom:12px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.publication-section .card-footer{margin-top:auto;padding-top:9px}
+.pagination{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;margin:23px 0 0}
+.pagination[hidden]{display:none}
+.pagination-button{min-height:37px;min-width:37px;font-size:13px;font-weight:700;color:var(--teal);background:#fff;border:1px solid #cbd7d2;border-radius:6px;padding:7px 10px}
+.pagination-button:not(:disabled):hover{background:#e8efeb}
+.pagination-button.active,.pagination-button[aria-current="page"]{color:#fff;background:var(--teal);border-color:var(--teal)}
+.pagination-button:disabled{opacity:.45;cursor:default}
+.pagination-ellipsis{color:var(--muted);padding:0 2px}
+@media(max-width:740px){.publication-section .cover{height:142px}.publication-section .cards{gap:12px}.publication-section .card-content{padding:12px}.publication-section .card h3{font-size:16px}}
+@media(max-width:480px){.publication-section .cover{height:155px}.publication-section .card h3{font-size:18px}.pagination-button{font-size:12px;padding:5px 8px;min-width:32px;min-height:34px}}
