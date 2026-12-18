@@ -6,13 +6,13 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
 
 
-/* Catálogo compacto: no máximo 6 cards por página; 3 colunas em desktop. */
+/* Catálogo compacto: até 9 cards por página; 3 colunas em desktop. */
 .publication-section .cards{align-items:stretch;gap:16px}
 .publication-section .cover{height:142px}
 .publication-section .cover-label{top:10px;left:12px;z-index:2}
 .publication-section .repo-graphic{padding:42px 15px 44px;justify-content:center}
 .publication-section .repo-graphic .graphic-caption{font-size:10px;letter-spacing:1.4px}
-.repo-name{position:absolute;left:0;right:0;bottom:0;z-index:1;color:#fff;background:linear-gradient(180deg,rgba(13,35,42,.8),#0f303b);font-weight:750;font-size:14px;line-height:1.25;padding:9px 13px;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;max-height:54px;text-shadow:0 1px 2px #102b35}
+
 .publication-section .card-content{padding:14px 15px 12px;min-width:0}
 .publication-section .card-category{margin-bottom:6px}
 .publication-section .card h3{font-size:17px;line-height:1.3;margin-bottom:6px;min-height:2.6em}
@@ -28,3 +28,22 @@
 .pagination-ellipsis{color:var(--muted);padding:0 2px}
 @media(max-width:740px){.publication-section .cover{height:142px}.publication-section .cards{gap:12px}.publication-section .card-content{padding:12px}.publication-section .card h3{font-size:16px}}
 @media(max-width:480px){.publication-section .cover{height:155px}.publication-section .card h3{font-size:18px}.pagination-button{font-size:12px;padding:5px 8px;min-width:32px;min-height:34px}}
+
+/* Destaques obtidos da lista pública Inspiração. */
+.feature[hidden],.feature-controls[hidden],.feature-actions a[hidden]{display:none}
+.carousel-feature{min-height:305px;grid-template-columns:52% 48%;overflow:hidden}
+.carousel-feature .feature-copy{padding:28px 32px;min-width:0}
+.carousel-feature .feature-tag{margin-bottom:12px}
+.carousel-feature h2{font-size:clamp(25px,3.4vw,43px);line-height:1.13;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere;min-height:2.25em}
+.carousel-feature .feature-copy p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;min-height:3em;margin-bottom:16px}
+.carousel-feature .feature-image{background:#16313a;display:grid;place-items:center;overflow:hidden;min-height:100%;height:100%}
+.carousel-feature .feature-image img{width:100%;height:100%;object-fit:contain;max-height:390px;background:#162e35;display:block}
+.carousel-feature .feature-image-empty{background:radial-gradient(ellipse at 75% 60%,#336871,#17363d 55%,#102d35)}
+.feature-controls{margin-top:18px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.feature-dots{display:flex;gap:6px}
+.feature-controls button{color:#e3ebea;background:transparent;border:1px solid #638184;border-radius:5px;min-height:31px;min-width:31px;font-size:12px;padding:4px 9px}
+.feature-controls button:hover{background:#31565d}
+.feature-controls .feature-dot.active{background:#f2b46f;color:#183238;border-color:#f2b46f}
+.feature-controls #feature-pause{margin-left:3px}
+.publication-section .repo-graphic{padding:32px 18px 12px;justify-content:center}
+@media(max-width:740px){.carousel-feature{grid-template-columns:1fr}.carousel-feature .feature-copy{padding:22px}.carousel-feature .feature-image{height:210px;min-height:210px}.carousel-feature .feature-image img{height:210px;max-height:210px}.carousel-feature h2{min-height:0}}

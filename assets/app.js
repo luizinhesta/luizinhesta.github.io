@@ -3,9 +3,9 @@
  const config=window.BLOG_CONFIG;
  const $=id=>document.getElementById(id);
  const catalog=$("catalog"), search=$("search"), category=$("category"), empty=$("empty");
- const typeLabels={projeto:"Projeto",artigo:"Artigo",arquitetura:"Arquitetura"};
- let entries=[...config.publicacoes], activeType="todos", currentPage=1;
- const PAGE_SIZE=6;
+ const typeLabels={projeto:"Projeto",artigo:"Artigo",implantacao:"Implantação",arquitetura:"Arquitetura"};
+ let entries=[], activeType="todos", currentPage=1, publicProjects=[], documentEntries=[], discoveryPending=false;
+ const PAGE_SIZE=9;
  const normalized=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
  function element(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
  function safeUrl(value){try{let u=new URL(value);return u.protocol==="https:"?u.href:null}catch{return null}}
@@ -131,67 +131,78 @@
    return {title:limit(heading?.title||"",220),summary:limit(summary,360)};
  }
 
- function getReadmeDetails(repo){
-   const cacheKey="inhesta:readme-details:v2:"+config.usuarioGithub+"/"+repo.name+":"+(repo.default_branch||"main")+":"+(repo.pushed_at||"");
-   if(coverPromises.has(cacheKey))return coverPromises.get(cacheKey);
-   const promise=queueCover(async()=>{
-     try{const cached=JSON.parse(localStorage.getItem(cacheKey));if(cached&&Date.now()<cached.expires&&Array.isArray(cached.images)&&typeof cached.title==="string"&&typeof cached.summary==="string")return cached;}catch{}
-     const readme=await fetchReadme(repo);
-     const images=readme?readmeImages(readme.text).map(image=>({url:resolveReadmeImage(image.src,repo,readme.path),alt:image.alt})).filter(image=>image.url).slice(0,8):[];
-     const info={...(readme?readmeText(readme.text):{title:"",summary:""}),images};
-     try{localStorage.setItem(cacheKey,JSON.stringify({...info,expires:Date.now()+(info.title||info.summary||images.length?24:2)*3600000}));}catch{}
-     return info;
-   }).catch(()=>({title:"",summary:"",images:[]}));
-   coverPromises.set(cacheKey,promise);return promise;
- }
- function useReadmeDetails(cover,p,titleLink,description){
-   const repo=p.tipo==="projeto"&&p.repositorio&&repositoryMeta.get(p.repositorio.toLowerCase());
-   if(!repo)return;
-   const job=()=>{
-     if(!cover.isConnected)return;
-     return getReadmeDetails(repo).then(info=>{
-     if(info.title)p.readmeTitle=info.title;
-     if(info.summary)p.readmeSummary=info.summary;
-     if(!cover.isConnected)return;
-     if(info.title){titleLink.textContent=info.title;titleLink.title=info.title;}
-     if(info.summary){description.textContent=info.summary;description.title=info.summary;}
-     const images=info.images;
-     const tryImage=index=>{
-       if(!cover.isConnected||index>=images.length)return;
-       const candidate=images[index],url=safeUrl(candidate.url);
-       if(!url){tryImage(index+1);return;}
-       const img=element("img");img.alt=candidate.alt||p.titulo;img.width=450;img.height=220;img.decoding="async";img.referrerPolicy="no-referrer";
-       // Só troca a capa existente após a imagem carregar, preservando o fallback caso falhe.
-       img.addEventListener("load",()=>{if(cover.isConnected&&cover.firstElementChild)cover.firstElementChild.replaceWith(img);},{once:true});
-       img.addEventListener("error",()=>tryImage(index+1),{once:true});
-       img.src=url;
-     };
-     tryImage(0);
-     });
-   };
-   if(coverObserver){coverJobs.set(cover,job);coverObserver.observe(cover);}
-   else Promise.resolve().then(job);
- }
 
+ function blogUrl(repo,path){
+   const branch=(repo.default_branch||"main").split("/").map(encodeURIComponent).join("/");
+   return "https://github.com/"+encodeURIComponent(config.usuarioGithub)+"/"+encodeURIComponent(repo.name)+"/blob/"+branch+"/"+path.split("/").map(encodeURIComponent).join("/");
+ }
+ function safePath(path){return typeof path==="string"&&path.length<300&&!path.startsWith("/")&&path.split("/").every(p=>p&&p!=="."&&p!=="..")&&/\.md$/i.test(path);}
+ function readmeInfo(repo,readme){
+   const images=readme?readmeImages(readme.text).map(image=>({url:resolveReadmeImage(image.src,repo,readme.path),alt:image.alt})).filter(image=>image.url).slice(0,8):[];
+   return {...(readme?readmeText(readme.text):{title:"",summary:""}),path:readme?.path||"",images};
+ }
+ async function fetchDoc(repo,path){
+   if(!safePath(path))return null;
+   const res=await fetch(readmeRoot(repo)+path.split("/").map(encodeURIComponent).join("/"),{signal:AbortSignal.timeout(7000)});
+   if(!res.ok)return null;
+   return {text:await res.text(),path};
+ }
+ function getDetails(repo,path){
+   const key="inhesta:document:v4:"+config.usuarioGithub+"/"+repo.name+":"+(repo.default_branch||"main")+":"+(path||"README");
+   const revision=repo.pushed_at||"";
+   const promiseKey=key+":"+revision;
+   if(coverPromises.has(promiseKey))return coverPromises.get(promiseKey);
+   const promise=queueCover(async()=>{
+     try{const cached=JSON.parse(localStorage.getItem(key));if(cached?.revision===revision&&Date.now()<cached.expires&&Array.isArray(cached.images)&&typeof cached.title==="string")return cached;}catch{}
+     const result=path?await fetchDoc(repo,path):await fetchReadme(repo);
+     const info=readmeInfo(repo,result);
+     try{localStorage.setItem(key,JSON.stringify({...info,revision,expires:Date.now()+(info.path?24:2)*3600000}));}catch{}
+     return info;
+   }).catch(()=>({title:"",summary:"",path:"",images:[]}));
+   coverPromises.set(promiseKey,promise);return promise;
+ }
+ function loadImage(images,stillActive,onReady,fallback){
+   const attempt=i=>{
+     if(!stillActive())return;
+     if(i>=images.length){if(fallback)fallback();return;}
+     const candidate=images[i],url=safeUrl(candidate.url);
+     if(!url){attempt(i+1);return;}
+     const img=element("img");img.alt=candidate.alt||"";img.decoding="async";img.referrerPolicy="no-referrer";
+     img.addEventListener("load",()=>{if(stillActive())onReady(img);},{once:true});
+     img.addEventListener("error",()=>attempt(i+1),{once:true});img.src=url;
+   };attempt(0);
+ }
+ function useDetails(cover,p,titleLink,description,footerLink){
+   const repo=repositoryMeta.get(p.repositorio.toLowerCase());if(!repo)return;
+   const job=async()=>{
+     if(!cover.isConnected)return;
+     const readmePath=repo.docPaths?.readme||null;
+     const docPath=p.path||readmePath;
+     const info=await getDetails(repo,docPath);
+     if(!cover.isConnected)return;
+     if(info.title){p.readmeTitle=info.title;titleLink.textContent=info.title;titleLink.title=info.title;}
+     if(info.summary){p.readmeSummary=info.summary;description.textContent=info.summary;description.title=info.summary;}
+     const isDoc=p.tipo==="implantacao"||p.tipo==="arquitetura";
+     if(p.tipo==="artigo"&&info.path){const url=blogUrl(repo,info.path);titleLink.href=url;footerLink.href=url;}
+     const active=()=>cover.isConnected;
+     const setImage=img=>{if(cover.firstElementChild)cover.firstElementChild.replaceWith(img);};
+     const fallback=isDoc?async()=>{const readme=await getDetails(repo,readmePath);loadImage(readme.images,active,setImage);}:null;
+     loadImage(info.images,active,setImage,fallback);
+   };
+   if(coverObserver){coverJobs.set(cover,job);coverObserver.observe(cover);}else Promise.resolve().then(job);
+ }
  function makeCard(p){
-   const article=element("article","card");
-   const cover=element("div","cover");
-   if(p.capa && /^assets\/[\w.-]+\.(webp|png|jpg|jpeg)$/i.test(p.capa)){
-     const img=element("img");img.src=p.capa;img.alt=p.alt||"";img.loading="lazy";img.width=450;img.height=220;cover.append(img);
-   }else if(p.visual==="regions"){
-     const graphic=element("div","cover-graphic");graphic.setAttribute("role","img");graphic.setAttribute("aria-label","Replicação bidirecional entre us-east-1 e sa-east-1");
-     const regions=element("div","regions");regions.append(element("span","","us-east-1"),element("span","region-arrow","⇄"),element("span","","sa-east-1"));graphic.append(regions,element("small","graphic-caption","Active–active"));cover.append(graphic);
-   }else{
-     const graphic=element("div","cover-graphic repo-graphic");graphic.append(element("small","graphic-caption","Amazon Web Services"));if(!p.repositorio)graphic.append(element("strong","",p.categoria));cover.append(graphic);
-   }
+   const article=element("article","card"),cover=element("div","cover");
+   const graphic=element("div","cover-graphic repo-graphic");
+   graphic.append(element("small","graphic-caption","Amazon Web Services"),element("strong","",p.categoria));cover.append(graphic);
    cover.append(element("span","cover-label",typeLabels[p.tipo]||"Projeto"));
-   if(p.tipo==="projeto"&&p.repositorio){const name=element("div","repo-name",p.repositorio);name.title=p.repositorio;cover.append(name);}
-   const content=element("div","card-content");
-   const h=element("h3"),titleLink=link(p.url,p.readmeTitle||p.titulo);titleLink.title=p.readmeTitle||p.titulo;h.append(titleLink);
+   const content=element("div","card-content"),h=element("h3"),titleLink=link(p.url,p.readmeTitle||p.titulo);titleLink.title=p.readmeTitle||p.titulo;h.append(titleLink);
    const description=element("p","description",p.readmeSummary||p.descricao);description.title=p.readmeSummary||p.descricao;
    content.append(element("div","card-category",p.categoria),h,description);
-   const foot=element("div","card-footer");foot.append(element("span","",p.origem||"GitHub"),link(p.url,p.tipo==="artigo"?"Ler artigo ↗":p.tipo==="arquitetura"?"Ver detalhes ↗":"Ver projeto ↗"));
-   content.append(foot);article.append(cover,content);useReadmeDetails(cover,p,titleLink,description);return article;
+   const labels={artigo:"Ler artigo ↗",implantacao:"Ver implantação ↗",arquitetura:"Ver arquitetura ↗",projeto:"Ver projeto ↗"};
+   const foot=element("div","card-footer"),footerLink=link(p.url,labels[p.tipo]||labels.projeto);
+   foot.append(element("span","","GitHub"),footerLink);content.append(foot);article.append(cover,content);
+   useDetails(cover,p,titleLink,description,footerLink);return article;
  }
  function fillCategories(){
    const old=category.value;category.replaceChildren(new Option("Todas as categorias","todos"));[...new Set(entries.map(p=>p.categoria))].sort((a,b)=>a.localeCompare(b)).forEach(c=>category.add(new Option(c,c)));if([...category.options].some(o=>o.value===old))category.value=old;
@@ -219,12 +230,12 @@
 
  function render(){
    const q=normalized(search.value.trim()), cat=category.value;
-   const found=entries.filter(p=>(activeType==="todos"||activeType===p.tipo)&&(cat==="todos"||cat===p.categoria)&&(!q||normalized([p.repositorio,p.titulo,p.descricao,p.readmeTitle,p.readmeSummary,p.categoria,...(p.tags||[])].join(" ")).includes(q)));
+   const found=entries.filter(p=>(activeType==="todos"?(p.tipo==="projeto"||p.tipo==="arquitetura"):activeType===p.tipo)&&(cat==="todos"||cat===p.categoria)&&(!q||normalized([p.repositorio,p.titulo,p.descricao,p.readmeTitle,p.readmeSummary,p.categoria,...(p.tags||[])].join(" ")).includes(q)));
    currentPage=Math.max(1,Math.min(currentPage,Math.ceil(found.length/PAGE_SIZE)||1));
    const start=(currentPage-1)*PAGE_SIZE,end=Math.min(start+PAGE_SIZE,found.length);
    if(coverObserver)coverObserver.disconnect();
-   catalog.replaceChildren(...found.slice(start,end).map(makeCard));empty.hidden=!!found.length;
-   $("result-count").textContent=found.length?`${start+1}–${end} de ${found.length} ${found.length===1?"publicação":"publicações"}`:"0 publicações";
+   catalog.replaceChildren(...found.slice(start,end).map(makeCard));empty.hidden=!!found.length||discoveryPending;if(discoveryPending&&!found.length)$("result-count").textContent="Localizando publicações…";
+   $("result-count").textContent=discoveryPending&&!found.length?"Localizando publicações…":found.length?`${start+1}–${end} de ${found.length} ${found.length===1?"publicação":"publicações"}`:"0 publicações";
    renderPagination(found.length);
    document.querySelectorAll(".tab").forEach(b=>{const selected=b.dataset.type===activeType;b.classList.toggle("active",selected);b.setAttribute("aria-pressed",String(selected))});
    document.querySelectorAll(".nav-link[data-view]").forEach(a=>{const selected=a.dataset.view===activeType;a.classList.toggle("current",selected);if(selected)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
@@ -233,6 +244,8 @@
  function applyHash(){
    if(location.hash==="#projetos"){setType("projeto");$("publicacoes").scrollIntoView();}
    else if(location.hash==="#artigos"){setType("artigo");$("publicacoes").scrollIntoView();}
+   else if(location.hash==="#implantacoes"){setType("implantacao");$("publicacoes").scrollIntoView();}
+   else if(location.hash==="#arquitetura"){setType("arquitetura");$("publicacoes").scrollIntoView();}
    else if(location.hash==="#inicio")setType("todos");
  }
  document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>setType(b.dataset.type)));
@@ -259,13 +272,104 @@
  function getCategory(s){const val=normalized(s.replace(/[-_]/g," "));return matches.find(([,re])=>re.test(val))?.[0]||"Cloud AWS";}
  function toPublication(repo){
    const corpus=[repo.name,repo.description,...(repo.topics||[])].join(" ");
-   const isAWS=/\baws\b|amazon|cloudformation|cloudfront|dynamodb|fargate|serverless|route.?53|lambda|bedrock|awsbackup/i.test(corpus)||matches.slice(0,7).some(([c,re])=>c!=="DevOps"&&re.test(normalized(corpus.replace(/[-_]/g," "))))||config.incluirRepositorios.some(n=>n.toLowerCase()===repo.name.toLowerCase());
-   if(repo.private!==false||repo.fork||repo.archived||!isAWS||!safeUrl(repo.html_url)||repo.name===config.usuarioGithub||repo.name.endsWith(".github.io"))return null;
+   if(repo.private!==false||(repo.visibility&&repo.visibility!=="public")||repo.fork||!safeUrl(repo.html_url)||repo.name.toLowerCase()===config.usuarioGithub.toLowerCase()||repo.name.toLowerCase().endsWith(".github.io"))return null;
    return {id:"repo-"+repo.id,tipo:"projeto",categoria:getCategory(corpus),titulo:formatName(repo.name),descricao:repo.description||"Explore o código, a documentação e os detalhes deste projeto no GitHub.",tags:(repo.topics||[]).slice(0,3),url:repo.html_url,repositorio:repo.name,origem:"GitHub"};
  }
+
+ function classifyPaths(paths){
+   const chosen={};const score={};
+   for(const path of paths){
+     if(!safePath(path))continue;
+     const base=normalized(path.split("/").at(-1).replace(/\.md$/i,"")).replace(/[_\s]+/g,"-");
+     let type,priority=1;
+     if(base==="readme"){type="readme";priority=8;}
+     else if(/^(?:arquitetura|architecture)(?:[-(].*)?$/.test(base)){type="arquitetura";priority=base==="arquitetura"||base==="architecture"?8:3;}
+     else if(/^(?:implantacao|deployment|deploy|implementation)(?:[-(].*)?$/.test(base)){type="implantacao";priority=base==="implantacao"||base==="deployment"?8:3;}
+     else continue;
+     if(path.split("/").length===1)priority+=4;else if(/^docs?\//i.test(path))priority+=3;else if(type==="readme"&&!/^\.github\//i.test(path))continue;
+     if(!chosen[type]||priority>score[type]){chosen[type]=path;score[type]=priority;}
+   }return chosen;
+ }
+ function addDocuments(repo,paths){
+   const project=publicProjects.find(p=>p.repositorio===repo.name);if(!project)return;
+   repo.docPaths=paths||{};
+   for(const [kind,path] of Object.entries(paths||{})){
+     if(!safePath(path)||!["readme","arquitetura","implantacao"].includes(kind))continue;
+     const type=kind==="readme"?"artigo":kind,id=project.id+"-"+type;
+     if(documentEntries.some(p=>p.id===id))continue;
+     const title=kind==="readme"?project.titulo:(kind==="arquitetura"?"Arquitetura · ":"Implantação · ")+project.titulo;
+     documentEntries.push({...project,id,tipo:type,path,titulo:title,url:blogUrl(repo,path),descricao:kind==="readme"?project.descricao:"Documentação técnica deste projeto."});
+   }
+ }
+ function updateEntries(){
+   // Mantém os projetos primeiro e os documentos agrupados, sem alterar a ordenação das páginas já abertas.
+   const order=new Map(publicProjects.map((p,i)=>[p.repositorio,i]));
+   documentEntries.sort((a,b)=>(order.get(a.repositorio)||0)-(order.get(b.repositorio)||0));
+   entries=[...publicProjects,...documentEntries];fillCategories();render();
+ }
+ async function findPaths(repo){
+   const cacheKey="inhesta:doc-paths:v1:"+config.usuarioGithub+"/"+repo.name,revision=repo.pushed_at||"";
+   try{const cached=JSON.parse(localStorage.getItem(cacheKey));if(cached?.revision===revision&&Date.now()<cached.expires&&cached.paths)return cached.paths;}catch{}
+   const response=await fetch("https://api.github.com/repos/"+encodeURIComponent(config.usuarioGithub)+"/"+encodeURIComponent(repo.name)+"/git/trees/"+encodeURIComponent(repo.default_branch||"main")+"?recursive=1",{headers:{"Accept":"application/vnd.github+json"},signal:AbortSignal.timeout(7000)});
+   if(response.status===403||response.status===429)throw new Error("LIMIT");
+   if(!response.ok)return {};
+   const result=await response.json();const paths=classifyPaths((result.tree||[]).filter(i=>i.type==="blob").map(i=>i.path));
+   try{localStorage.setItem(cacheKey,JSON.stringify({revision,expires:Date.now()+24*3600000,paths}));}catch{}
+   return paths;
+ }
+ async function loadManifest(){
+   try{
+     const url="https://raw.githubusercontent.com/"+encodeURIComponent(config.usuarioGithub)+"/"+encodeURIComponent(config.usuarioGithub+".github.io")+"/main/assets/documentos.json";
+     const res=await fetch(url,{signal:AbortSignal.timeout(6500),cache:"no-cache"});
+     if(!res.ok)return null;return await res.json();
+   }catch{return null;}
+ }
+ // Destaques são somente membros da lista Inspiração que ainda constam na consulta pública.
+ let featured=[],featurePosition=0,featureTimer=null,featureVersion=0,featurePlaying=true;
+ const feature=$("feature"),featureControls=$("feature-controls"),featureDots=$("feature-dots");
+ const numberOfHighlights=4;
+ function createFeatureLink(target,url,label){
+   const safe=safeUrl(url);if(!safe){target.hidden=true;target.removeAttribute("href");return;}
+   target.href=safe;target.textContent=label;target.hidden=false;
+ }
+ function drawFeature(){
+   if(!featured.length){feature.hidden=true;return;}
+   feature.hidden=false;
+   const repo=featured[featurePosition],version=++featureVersion;
+   const project=publicProjects.find(p=>p.repositorio===repo.name);if(!project)return;
+   $("feature-title").textContent=project.titulo;$("feature-summary").textContent=project.descricao;
+   const image=$("feature-image");image.replaceChildren();image.classList.add("feature-image-empty");image.setAttribute("aria-label","Projeto AWS");
+   createFeatureLink($("feature-project"),project.url,"Explorar projeto ↗");
+   const live=(config.linksAplicacoes||{})[repo.name];
+   createFeatureLink($("feature-live"),live,"Abrir aplicação ↗");
+   featureDots.replaceChildren();
+   featured.forEach((item,i)=>{
+     const dot=element("button","feature-dot"+(i===featurePosition?" active":""),String(i+1));dot.type="button";dot.setAttribute("aria-label","Destaque "+(i+1));if(i===featurePosition)dot.setAttribute("aria-current","true");
+     dot.addEventListener("click",()=>{featurePosition=i;drawFeature();restartFeature();});featureDots.append(dot);
+   });
+   featureControls.hidden=featured.length<2;
+   getDetails(repo,repo.docPaths?.readme||null).then(info=>{
+     if(version!==featureVersion)return;
+     $("feature-title").textContent=info.title||project.titulo;$("feature-summary").textContent=info.summary||project.descricao;
+     loadImage(info.images,()=>version===featureVersion,img=>{image.replaceChildren(img);image.classList.remove("feature-image-empty");image.setAttribute("aria-label",img.alt||"Capa do projeto");});
+   });
+ }
+ function nextFeature(delta){if(featured.length<2)return;featurePosition=(featurePosition+delta+featured.length)%featured.length;drawFeature();}
+ function restartFeature(){
+   if(featureTimer)clearInterval(featureTimer);
+   if(featured.length>1&&featurePlaying&&!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches)featureTimer=setInterval(()=>nextFeature(1),6500);
+ }
+ $("feature-prev").addEventListener("click",()=>{nextFeature(-1);restartFeature();});
+ $("feature-next").addEventListener("click",()=>{nextFeature(1);restartFeature();});
+ $("feature-pause").addEventListener("click",()=>{featurePlaying=!featurePlaying;$("feature-pause").textContent=featurePlaying?"Pausar":"Reproduzir";restartFeature();});
+ function setHighlights(manifest){
+   const names=Array.isArray(manifest?.featured)?manifest.featured:[];
+   featured=[...new Set(names.filter(n=>typeof n==="string").map(n=>n.toLowerCase()))].map(n=>repositoryMeta.get(n)).filter(repo=>repo&&publicProjects.some(p=>p.repositorio===repo.name)).slice(0,numberOfHighlights);
+   featurePosition=0;drawFeature();restartFeature();
+ }
  async function sync(){
-   if(!config.sincronizarRepositorios||location.protocol==="file:"){$("sync-status").textContent="Catálogo local";return}
-   $("sync-status").textContent="Consultando GitHub…";
+   if(!config.sincronizarRepositorios||location.protocol==="file:"){$("sync-status").textContent="A consulta pública requer acesso pela web";return;}
+   $("sync-status").textContent="Verificando repositórios públicos…";discoveryPending=true;
    try{
      const aggregate=[];
      for(let page=1;page<=10;page++){
@@ -274,11 +378,37 @@
        if(!res.ok)throw new Error("HTTP "+res.status);
        const data=await res.json();if(!Array.isArray(data))throw new Error("Resposta inesperada");aggregate.push(...data);if(data.length<100)break;
      }
-     for(const repo of aggregate)if(repo.private===false&&!repo.archived&&typeof repo.name==="string")repositoryMeta.set(repo.name.toLowerCase(),repo);
-     const existing=new Set(entries.filter(p=>p.repositorio).map(p=>p.repositorio.toLowerCase()));
-     const extra=aggregate.map(toPublication).filter(p=>p&&!existing.has(p.repositorio.toLowerCase()));entries=[...config.publicacoes,...extra];
-     fillCategories();render();$("sync-status").textContent="GitHub sincronizado";
-   }catch(err){$("sync-status").textContent="Catálogo local · GitHub indisponível";}
+     for(const repo of aggregate){const project=toPublication(repo);if(project){repositoryMeta.set(repo.name.toLowerCase(),repo);publicProjects.push(project);}}
+     updateEntries();
+     const manifest=await loadManifest();setHighlights(manifest);
+     let remaining=[];
+     for(const repo of repositoryMeta.values()){
+       const item=manifest?.repos?.[repo.name];
+       if(item&&item.pushed_at===(repo.pushed_at||"")&&item.paths)addDocuments(repo,item.paths);
+       else remaining.push(repo);
+     }
+     updateEntries();
+     // O índice é renovado por Actions. Apenas projetos novos/alterados são consultados no navegador.
+     if(remaining.length){
+       $("sync-status").textContent="Localizando documentos…";
+       let index=0,limit=false;
+       async function worker(){
+         while(index<remaining.length&&!limit){
+           const repo=remaining[index++];
+           try{addDocuments(repo,await findPaths(repo));}
+           catch(e){if(e.message==="LIMIT")limit=true;}
+         }
+       }
+       await Promise.all(Array.from({length:Math.min(3,remaining.length)},worker));
+       if(limit)$("sync-status").textContent="Índice parcial · limite do GitHub";
+       else $("sync-status").textContent="GitHub sincronizado";
+     }else $("sync-status").textContent="GitHub sincronizado";
+     discoveryPending=false;updateEntries();
+   }catch(err){
+     // Falha fechada: nenhuma publicação de repositório sem confirmação de visibilidade.
+     entries=[];publicProjects=[];documentEntries=[];repositoryMeta.clear();featured=[];feature.hidden=true;discoveryPending=false;render();
+     $("sync-status").textContent="Não foi possível verificar os repositórios públicos.";
+   }
  }
  fillCategories();render();applyHash();sync();
 })();

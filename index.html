@@ -6,9 +6,9 @@
 <meta name="description" content="Projetos práticos, arquiteturas e artigos técnicos sobre AWS, cloud computing e DevOps por Luiz Inhesta.">
 <meta name="theme-color" content="#172e35">
 <title>Cloud na prática | Luiz Inhesta</title>
-<link rel="stylesheet" href="./assets/styles.css?v=3">
-<script src="./assets/catalogo.js" defer></script>
-<script src="./assets/app.js?v=3" defer></script>
+<link rel="stylesheet" href="./assets/styles.css?v=4">
+<script src="./assets/catalogo.js?v=4" defer></script>
+<script src="./assets/app.js?v=4" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -18,8 +18,9 @@
     <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu <span aria-hidden="true">☰</span></button>
     <nav id="main-nav" aria-label="Navegação principal">
       <a href="#inicio" class="nav-link" data-view="todos">Início</a>
-      <a href="#projetos" class="nav-link" data-view="projeto">Projetos</a>
       <a href="#artigos" class="nav-link" data-view="artigo">Artigos</a>
+      <a href="#implantacoes" class="nav-link" data-view="implantacao">Implantações</a>
+      <a href="#arquitetura" class="nav-link" data-view="arquitetura">Arquitetura</a>
       <a href="#sobre" class="nav-link">Sobre mim</a>
     </nav>
     <a class="header-github" href="https://github.com/luizinhesta" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
@@ -34,18 +35,23 @@
     </div>
     <a class="text-link intro-link" href="#publicacoes">Explore as publicações <span aria-hidden="true">↓</span></a>
   </section>
-  <section class="feature" aria-labelledby="feature-title">
+  <section id="feature" class="feature carousel-feature" aria-labelledby="feature-title" hidden>
     <div class="feature-copy">
-      <div class="feature-tag"><span></span> PROJETO EM DESTAQUE</div>
-      <h2 id="feature-title">Uma loja.<br>Duas regiões.</h2>
-      <p>TechStore Global: como combinar DynamoDB Global Tables e Route 53 para uma aplicação serverless que conecta Virgínia e São Paulo.</p>
+      <div class="feature-tag"><span></span> PROJETOS EM DESTAQUE</div>
+      <h2 id="feature-title"></h2>
+      <p id="feature-summary"></p>
       <div class="feature-actions">
-        <a class="button-primary" href="https://github.com/luizinhesta/Amazon-DynamoDB-Global-Tables" target="_blank" rel="noopener noreferrer">Explorar projeto <span aria-hidden="true">↗</span></a>
-        <a class="button-quiet" href="https://github.com/luizinhesta/Amazon-DynamoDB-Global-Tables/blob/main/docs/ARQUITETURA.md" target="_blank" rel="noopener noreferrer">Ver arquitetura <span aria-hidden="true">→</span></a>
+        <a id="feature-project" class="button-primary" target="_blank" rel="noopener noreferrer">Explorar projeto ↗</a>
+        <a id="feature-live" class="button-quiet" target="_blank" rel="noopener noreferrer" hidden>Abrir aplicação ↗</a>
       </div>
-      <div class="feature-tags"><span>DynamoDB</span><span>Route 53</span><span>Serverless</span></div>
+      <div id="feature-controls" class="feature-controls" aria-label="Controles dos destaques">
+        <button id="feature-prev" type="button" aria-label="Destaque anterior">←</button>
+        <div id="feature-dots" class="feature-dots"></div>
+        <button id="feature-next" type="button" aria-label="Próximo destaque">→</button>
+        <button id="feature-pause" type="button">Pausar</button>
+      </div>
     </div>
-    <div class="feature-image" role="img" aria-label="Ilustração editorial de um globo luminoso no interior de um data center"></div>
+    <div id="feature-image" class="feature-image feature-image-empty" role="img" aria-label="Capa do projeto"></div>
   </section>
 
   <section id="publicacoes" class="publication-section" aria-labelledby="catalog-title">
@@ -56,8 +62,8 @@
     <div class="catalog-toolbar">
       <div class="tabs" role="group" aria-label="Tipo de publicação">
         <button class="tab active" data-type="todos" aria-pressed="true">Tudo</button>
-        <button class="tab" data-type="projeto" aria-pressed="false">Projetos</button>
         <button class="tab" data-type="artigo" aria-pressed="false">Artigos</button>
+        <button class="tab" data-type="implantacao" aria-pressed="false">Implantações</button>
         <button class="tab" data-type="arquitetura" aria-pressed="false">Arquitetura</button>
       </div>
       <div class="controls">
