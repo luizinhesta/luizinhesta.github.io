@@ -1,9 +1,9 @@
 {
   "featured": [
-    "aws-zabbix-grafana",
     "Amazon-Route-53-na-pratica",
     "Amazon-Data-Firehose",
-    "Amazon-Kinesis-Data-Streams"
+    "Amazon-Kinesis-Data-Streams",
+    "Projeto-CloudTreinamentoMeuSite"
   ],
   "featured_status": "ok",
   "repos": {
