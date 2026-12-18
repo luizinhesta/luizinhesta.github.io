@@ -47,3 +47,8 @@
 .feature-controls #feature-pause{margin-left:3px}
 .publication-section .repo-graphic{padding:32px 18px 12px;justify-content:center}
 @media(max-width:740px){.carousel-feature{grid-template-columns:1fr}.carousel-feature .feature-copy{padding:22px}.carousel-feature .feature-image{height:210px;min-height:210px}.carousel-feature .feature-image img{height:210px;max-height:210px}.carousel-feature h2{min-height:0}}
+
+/* Foto de perfil e links da seção sobre o autor. */
+.about .author-monogram{overflow:hidden}
+.about .author-photo{width:100%;height:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:50%}
+.about .author-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
