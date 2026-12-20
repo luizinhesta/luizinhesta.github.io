@@ -6,6 +6,10 @@
     "AWS-Certificate-Manager": [
       "Security"
     ],
+    "AWS-Cloud-Trail": [
+      "Observabilidade",
+      "Security"
+    ],
     "AWS-Elastic-Beanstalk": [
       "Containers",
       "DevOps"
@@ -37,6 +41,9 @@
       "Security",
       "Storage"
     ],
+    "AWS-Trusted-Advisor": [
+      "Cloud AWS"
+    ],
     "AWS-VPC-Endpoints": [
       "Networking",
       "Security"
@@ -50,8 +57,29 @@
     "AWS-WAF-com-CloudFront": [
       "Security"
     ],
+    "AWS-Well-Architected-Tool": [
+      "Cloud AWS"
+    ],
+    "Amazon-APIGateway": [
+      "Serverless"
+    ],
     "Amazon-Aurora-Resilience": [
       "Databases"
+    ],
+    "Amazon-Bedrock-Chat-IA": [
+      "Inteligência Artificial"
+    ],
+    "Amazon-Bedrock-Transcribe-Polly": [
+      "Inteligência Artificial"
+    ],
+    "Amazon-CloudWatch": [
+      "Observabilidade"
+    ],
+    "Amazon-CloudWatch-2": [
+      "Observabilidade"
+    ],
+    "Amazon-CloudWatch-3": [
+      "Observabilidade"
     ],
     "Amazon-Cognito": [
       "Security"
@@ -59,6 +87,9 @@
     "Amazon-Data-Firehose": [
       "Serverless",
       "Storage"
+    ],
+    "Amazon-DynamoDB": [
+      "Databases"
     ],
     "Amazon-DynamoDB-Recovery": [
       "Databases"
@@ -69,7 +100,13 @@
     "Amazon-EventBridge": [
       "Serverless"
     ],
+    "Amazon-Inspector": [
+      "Security"
+    ],
     "Amazon-Kinesis-Data-Streams": [
+      "Serverless"
+    ],
+    "Amazon-Lambda": [
       "Serverless"
     ],
     "Amazon-RDS-Resilience": [
@@ -104,6 +141,12 @@
     ],
     "Projeto-CloudTreinamentoMeuSite": [
       "Containers",
+      "DevOps"
+    ],
+    "github-inicio": [
+      "DevOps"
+    ],
+    "infrastructure-as-code-filmes-aws": [
       "DevOps"
     ],
     "terraform-modulo-01-primeiro-site": [
@@ -148,6 +191,61 @@
     "Projeto-CloudTreinamentoMeuSite"
   ],
   "featured_status": "ok",
+  "portfolio": [
+    "AWS-Backup",
+    "AWS-Certificate-Manager",
+    "AWS-Cloud-Trail",
+    "AWS-Elastic-Beanstalk",
+    "AWS-KMS",
+    "AWS-Network-Load-Balancer",
+    "AWS-Secrets-Manager",
+    "AWS-Step-Functions",
+    "AWS-Storage-Gateway",
+    "AWS-Systems-Manager",
+    "AWS-Transfer-Family-Chave-SSH",
+    "AWS-Transfer-Family_-_Lambda-Secrets-Manager",
+    "AWS-Trusted-Advisor",
+    "AWS-VPC-Endpoints",
+    "AWS-WAF-com-APIGateway",
+    "AWS-WAF-com-Application-Load-Balancer",
+    "AWS-WAF-com-CloudFront",
+    "AWS-Well-Architected-Tool",
+    "Amazon-APIGateway",
+    "Amazon-Aurora-Resilience",
+    "Amazon-Bedrock-Chat-IA",
+    "Amazon-Bedrock-Transcribe-Polly",
+    "Amazon-CloudWatch",
+    "Amazon-CloudWatch-2",
+    "Amazon-CloudWatch-3",
+    "Amazon-Cognito",
+    "Amazon-Data-Firehose",
+    "Amazon-DynamoDB",
+    "Amazon-DynamoDB-Recovery",
+    "Amazon-ElastiCache",
+    "Amazon-EventBridge",
+    "Amazon-Inspector",
+    "Amazon-Kinesis-Data-Streams",
+    "Amazon-Lambda",
+    "Amazon-RDS-Resilience",
+    "Amazon-Route-53-na-pratica",
+    "Amazon-S3-Armazenamento",
+    "Amazon-S3-Cofre-de-documentos-Seguro",
+    "Amazon-SNS",
+    "Amazon-SNS-2",
+    "Amazon-SQS",
+    "Amazon-SQS-2",
+    "Amazon_RDS_e_AWS_Backup",
+    "Projeto-CloudTreinamentoMeuSite",
+    "github-inicio",
+    "infrastructure-as-code-filmes-aws",
+    "terraform-modulo-01-primeiro-site",
+    "terraform-modulo-02-cloudfront",
+    "terraform-modulo-03-variables",
+    "terraform-modulo-04-state-drift",
+    "terraform-modulo-05-ec2-dashboard",
+    "terraform-modulo-06-cloud-gallery"
+  ],
+  "portfolio_status": "ok",
   "repos": {
     "AWS-Backup": {
       "branch": "main",
@@ -166,6 +264,13 @@
         "readme": "README.md"
       },
       "pushed_at": "2026-10-25T19:31:32Z"
+    },
+    "AWS-Cloud-Trail": {
+      "branch": "main",
+      "paths": {
+        "readme": "README.md"
+      },
+      "pushed_at": "2026-07-06T00:41:05Z"
     },
     "AWS-Elastic-Beanstalk": {
       "branch": "main",
@@ -246,6 +351,13 @@
       },
       "pushed_at": "2026-11-29T23:03:21Z"
     },
+    "AWS-Trusted-Advisor": {
+      "branch": "main",
+      "paths": {
+        "readme": "README.md"
+      },
+      "pushed_at": "2026-06-24T19:41:19Z"
+    },
     "AWS-VPC-Endpoints": {
       "branch": "main",
       "paths": {
@@ -282,6 +394,20 @@
       },
       "pushed_at": "2026-09-08T19:09:40Z"
     },
+    "AWS-Well-Architected-Tool": {
+      "branch": "main",
+      "paths": {
+        "readme": "README.md"
+      },
+      "pushed_at": "2026-06-21T22:19:00Z"
+    },
+    "Amazon-APIGateway": {
+      "branch": "main",
+      "paths": {
+        "readme": "README.md"
+      },
+      "pushed_at": "2026-05-17T22:22:13Z"
+    },
     "Amazon-Aurora-Resilience": {
       "branch": "main",
       "paths": {
@@ -291,6 +417,13 @@
       },
       "pushed_at": "2026-09-26T14:13:07Z"
     },
+    "Amazon-Bedrock-Chat-IA": {
+      "branch": "main",
+      "paths": {
+        "readme": "README.md"
+      },
+      "pushed_at": "2026-05-25T00:34:40Z"
+    },
     "Amazon-Bedrock-Transcribe-Polly": {
       "branch": "main",
       "paths": {
@@ -298,6 +431,27 @@
         "readme": "README.md"
       },
       "pushed_at": "2026-09-03T00:22:21Z"
+    },
+    "Amazon-CloudWatch": {
+      "branch": "main",
+      "paths": {
+        "readme": "README.md"
+      },
+      "pushed_at": "2026-06-04T23:38:49Z"
+    },
+    "Amazon-CloudWatch-2": {
+      "branch": "main",
+      "paths": {
+        "readme": "README.md"
+      },
+      "pushed_at": "2026-06-07T23:30:14Z"
+    },
+    "Amazon-CloudWatch-3": {
+      "branch": "main",
+      "paths": {
+        "readme": "README.md"
+      },
+      "pushed_at": "2026-06-21T22:12:00Z"
     },
     "Amazon-Cognito": {
       "branch": "main",
@@ -316,6 +470,13 @@
         "readme": "README.md"
       },
       "pushed_at": "2026-11-15T22:45:40Z"
+    },
+    "Amazon-DynamoDB": {
+      "branch": "main",
+      "paths": {
+        "readme": "README.md"
+      },
+      "pushed_at": "2026-05-25T00:22:55Z"
     },
     "Amazon-DynamoDB-Recovery": {
       "branch": "main",
@@ -344,6 +505,13 @@
       },
       "pushed_at": "2026-11-15T22:38:49Z"
     },
+    "Amazon-Inspector": {
+      "branch": "main",
+      "paths": {
+        "readme": "README.md"
+      },
+      "pushed_at": "2026-07-04T12:53:48Z"
+    },
     "Amazon-Kinesis-Data-Streams": {
       "branch": "main",
       "paths": {
@@ -352,6 +520,13 @@
         "readme": "README.md"
       },
       "pushed_at": "2026-11-15T22:38:03Z"
+    },
+    "Amazon-Lambda": {
+      "branch": "main",
+      "paths": {
+        "readme": "README.md"
+      },
+      "pushed_at": "2026-04-29T17:01:39Z"
     },
     "Amazon-RDS-Resilience": {
       "branch": "main",
@@ -438,6 +613,20 @@
       },
       "pushed_at": "2026-07-28T01:31:15Z"
     },
+    "github-inicio": {
+      "branch": "main",
+      "paths": {
+        "readme": "README.md"
+      },
+      "pushed_at": "2026-04-29T15:53:38Z"
+    },
+    "infrastructure-as-code-filmes-aws": {
+      "branch": "main",
+      "paths": {
+        "readme": "README.md"
+      },
+      "pushed_at": "2026-05-03T21:29:24Z"
+    },
     "terraform-modulo-01-primeiro-site": {
       "branch": "main",
       "paths": {
@@ -493,47 +682,5 @@
       "pushed_at": "2026-11-13T01:31:43Z"
     }
   },
-  "version": 3,
-  "portfolio_status": "ok",
-  "portfolio": [
-    "AWS-Backup",
-    "AWS-Certificate-Manager",
-    "AWS-Elastic-Beanstalk",
-    "AWS-KMS",
-    "AWS-Network-Load-Balancer",
-    "AWS-Secrets-Manager",
-    "AWS-Step-Functions",
-    "AWS-Storage-Gateway",
-    "AWS-Systems-Manager",
-    "AWS-Transfer-Family-Chave-SSH",
-    "AWS-Transfer-Family_-_Lambda-Secrets-Manager",
-    "AWS-VPC-Endpoints",
-    "AWS-WAF-com-APIGateway",
-    "AWS-WAF-com-Application-Load-Balancer",
-    "AWS-WAF-com-CloudFront",
-    "Amazon-Aurora-Resilience",
-    "Amazon-Bedrock-Transcribe-Polly",
-    "Amazon-Cognito",
-    "Amazon-Data-Firehose",
-    "Amazon-DynamoDB-Recovery",
-    "Amazon-ElastiCache",
-    "Amazon-EventBridge",
-    "Amazon-Kinesis-Data-Streams",
-    "Amazon-RDS-Resilience",
-    "Amazon-Route-53-na-pratica",
-    "Amazon-S3-Armazenamento",
-    "Amazon-S3-Cofre-de-documentos-Seguro",
-    "Amazon-SNS",
-    "Amazon-SNS-2",
-    "Amazon-SQS",
-    "Amazon-SQS-2",
-    "Amazon_RDS_e_AWS_Backup",
-    "Projeto-CloudTreinamentoMeuSite",
-    "terraform-modulo-01-primeiro-site",
-    "terraform-modulo-02-cloudfront",
-    "terraform-modulo-03-variables",
-    "terraform-modulo-04-state-drift",
-    "terraform-modulo-05-ec2-dashboard",
-    "terraform-modulo-06-cloud-gallery"
-  ]
+  "version": 3
 }
