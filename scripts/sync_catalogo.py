@@ -6,6 +6,7 @@ from pathlib import Path
 
 OWNER = "luizinhesta"
 OUT = Path("assets/documentos.json")
+PORTFOLIO_LIST_PATH = f"/stars/{OWNER}/lists/github-io"
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 USER_AGENT = "InhestaPublicCatalog/1.0"
 CATEGORIES = ["Cloud AWS","Containers","Databases","DevOps","Inteligência Artificial","Networking","Observabilidade","Security","Serverless","Storage","Compute"]
@@ -187,6 +188,16 @@ def all_list_repos(path, allowed):
         url = next_urls[0]
     raise RuntimeError("Limite de paginação excedido")
 
+def portfolio_selection(repos):
+    public_names = {r["name"].lower(): r["name"] for r in repos}
+    try:
+        selected = set(all_list_repos(PORTFOLIO_LIST_PATH, public_names))
+    except (RuntimeError, urllib.error.URLError, TimeoutError) as exc:
+        print(f"Lista github.io indisponível: {type(exc).__name__}", file=sys.stderr)
+        return [], "unavailable"
+    return [repo for repo in repos if repo["name"] in selected], "ok"
+
+
 def find_categories(repos):
     allowed = {r["name"].lower(): r["name"] for r in repos}
     mapping = {}
@@ -216,7 +227,7 @@ def main():
         previous = json.loads(OUT.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         previous = {}
-    repos = public_repos()
+    repos, portfolio_status = portfolio_selection(public_repos())
     allowed = {r["name"] for r in repos}
     index = {}
     for repo in repos:
@@ -241,7 +252,8 @@ def main():
         # Não publica uma seleção desatualizada se não confirmar a lista.
         featured, status = [], "unavailable"
     categories, category_status, category_lists = find_categories(repos)
-    result = {"version": 2, "featured": [n for n in featured if n in allowed][:4], "featured_status": status,
+    result = {"version": 3, "portfolio_status": portfolio_status, "portfolio": sorted(allowed),
+              "featured": [n for n in featured if n in allowed][:4], "featured_status": status,
               "categories": categories, "category_status": category_status, "category_lists": category_lists, "repos": index}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")

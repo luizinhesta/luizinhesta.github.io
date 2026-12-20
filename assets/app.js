@@ -11,8 +11,7 @@
  function applyManualCategories(manifest){
    // Até a criação da primeira lista, conserva a classificação anterior.
    // Após isso, somente a seleção manual determina a categoria.
-   if(!manifest?.category_status||manifest.category_status==="not_configured")return;
-   const mapped=manifest.categories||{};
+   const mapped=manifest?.categories||{};
    for(const project of publicProjects){
      const names=Array.isArray(mapped[project.repositorio])?mapped[project.repositorio].filter(n=>categoryNames.includes(n)):[];
      project.categorias=names.length?[...new Set(names)]:["Sem categoria"];
@@ -380,10 +379,26 @@
    featured=[...new Set(names.filter(n=>typeof n==="string").map(n=>n.toLowerCase()))].map(n=>repositoryMeta.get(n)).filter(repo=>repo&&publicProjects.some(p=>p.repositorio===repo.name)).slice(0,numberOfHighlights);
    featurePosition=0;drawFeature();restartFeature();
  }
+ function approvedPortfolio(manifest){
+   if(manifest?.version!==3||manifest.portfolio_status!=="ok"||!Array.isArray(manifest.portfolio))return null;
+   return new Set(manifest.portfolio.filter(n=>typeof n==="string").map(n=>n.toLowerCase()));
+ }
  async function sync(){
    if(!config.sincronizarRepositorios||location.protocol==="file:"){$("sync-status").textContent="A consulta pública requer acesso pela web";return;}
    $("sync-status").textContent="Verificando repositórios públicos…";discoveryPending=true;
    try{
+     const manifest=await loadManifest();
+     const approved=approvedPortfolio(manifest);
+     if(!approved){
+       discoveryPending=false;render();
+       $("sync-status").textContent="Não foi possível confirmar a lista github.io.";
+       return;
+     }
+     if(!approved.size){
+       discoveryPending=false;render();
+       $("sync-status").textContent="Nenhum projeto público selecionado na lista github.io.";
+       return;
+     }
      const aggregate=[];
      for(let page=1;page<=10;page++){
        const url="https://api.github.com/users/"+encodeURIComponent(config.usuarioGithub)+"/repos?type=owner&sort=updated&direction=desc&per_page=100&page="+page;
@@ -391,8 +406,12 @@
        if(!res.ok)throw new Error("HTTP "+res.status);
        const data=await res.json();if(!Array.isArray(data))throw new Error("Resposta inesperada");aggregate.push(...data);if(data.length<100)break;
      }
-     for(const repo of aggregate){const project=toPublication(repo);if(project){repositoryMeta.set(repo.name.toLowerCase(),repo);publicProjects.push(project);}}
-     const manifest=await loadManifest();applyManualCategories(manifest);setHighlights(manifest);
+     for(const repo of aggregate){
+       if(typeof repo?.name!=="string"||!approved.has(repo.name.toLowerCase()))continue;
+       const project=toPublication(repo);
+       if(project){repositoryMeta.set(repo.name.toLowerCase(),repo);publicProjects.push(project);}
+     }
+     applyManualCategories(manifest);setHighlights(manifest);
      let remaining=[];
      for(const repo of repositoryMeta.values()){
        const item=manifest?.repos?.[repo.name];
