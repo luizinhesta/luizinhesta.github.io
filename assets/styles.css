@@ -56,8 +56,7 @@
 
 /* Links dos documentos confirmados no índice; rótulos compactos, sem URLs presumidas. */
 .card-footer{align-items:flex-start;gap:8px}
-.card-source{flex:none;padding-top:1px}
-.card-actions{display:flex;align-items:center;justify-content:flex-end;gap:5px 8px;flex-wrap:wrap;min-width:0;font-size:11px}
+.card-actions{display:flex;align-items:center;justify-content:flex-start;gap:5px 8px;flex-wrap:wrap;min-width:0;font-size:11px}
 .card-actions a{white-space:nowrap}
 .card-actions a+a{border-left:1px solid var(--line);padding-left:8px}
 .feature-controls .feature-dot{display:inline-grid;place-items:center;min-width:27px;min-height:31px;padding:0;border:0;background:transparent}

@@ -3,7 +3,6 @@
  const config=window.BLOG_CONFIG;
  const $=id=>document.getElementById(id);
  const catalog=$("catalog"), search=$("search"), category=$("category"), empty=$("empty");
- const typeLabels={projeto:"Projeto",artigo:"Artigo",implantacao:"Implantação",arquitetura:"Arquitetura"};
  let entries=[], activeType="todos", currentPage=1, publicProjects=[], documentEntries=[], discoveryPending=false;
  const PAGE_SIZE=9;
  const categoryNames=["Cloud AWS","Containers","Databases","DevOps","Inteligência Artificial","Networking","Observabilidade","Security","Serverless","Storage","Compute"];
@@ -207,7 +206,7 @@
    const article=element("article","card"),cover=element("div","cover");
    const graphic=element("div","cover-graphic repo-graphic");
    graphic.append(element("small","graphic-caption","Amazon Web Services"),element("strong","",p.categoria));cover.append(graphic);
-   cover.append(element("span","cover-label",typeLabels[p.tipo]||"Projeto"));
+   cover.append(element("span","cover-label",p.origem||"GitHub"));
    const content=element("div","card-content"),h=element("h3"),titleLink=link(p.url,p.readmeTitle||p.titulo);titleLink.title=p.readmeTitle||p.titulo;h.append(titleLink);
    const description=element("p","description",p.readmeSummary||p.descricao);description.title=p.readmeSummary||p.descricao;
    content.append(element("div","card-category",p.categoria),h,description);
@@ -219,7 +218,7 @@
      const path=repo?.docPaths?.[kind];
      if(repo&&safePath(path))actions.append(link(blogUrl(repo,path),label));
    }
-   foot.append(element("span","card-source","GitHub"),actions);content.append(foot);article.append(cover,content);
+   foot.append(actions);content.append(foot);article.append(cover,content);
    useDetails(cover,p,titleLink,description);return article;
  }
  function fillCategories(){
