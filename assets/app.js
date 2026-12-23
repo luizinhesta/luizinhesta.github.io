@@ -159,6 +159,8 @@
    return {text:await res.text(),path};
  }
  function getDetails(repo,path){
+   const ready=repo.preparedDetails?.[path||repo.docPaths?.readme||""];
+   if(ready&&Array.isArray(ready.images)&&typeof ready.title==="string")return Promise.resolve(ready);
    const key="inhesta:document:v4:"+config.usuarioGithub+"/"+repo.name+":"+(repo.default_branch||"main")+":"+(path||"README");
    const revision=repo.pushed_at||"";
    const promiseKey=key+":"+revision;
@@ -176,7 +178,7 @@
    const attempt=i=>{
      if(!stillActive())return;
      if(i>=images.length){if(fallback)fallback();return;}
-     const candidate=images[i],url=safeUrl(candidate.url);
+     const candidate=images[i],url=/^assets\/capas\/[a-f0-9]{32}\.webp$/.test(candidate.url)?"https://raw.githubusercontent.com/"+encodeURIComponent(config.usuarioGithub)+"/"+encodeURIComponent(config.usuarioGithub+".github.io")+"/main/"+candidate.url:safeUrl(candidate.url);
      if(!url){attempt(i+1);return;}
      const img=element("img");img.alt=candidate.alt||"";img.decoding="async";img.referrerPolicy="no-referrer";
      img.addEventListener("load",()=>{if(stillActive())onReady(img);},{once:true});
@@ -316,7 +318,8 @@
      const type=kind==="readme"?"artigo":kind,id=project.id+"-"+type;
      if(documentEntries.some(p=>p.id===id))continue;
      const title=kind==="readme"?project.titulo:(kind==="arquitetura"?"Arquitetura · ":"Implantação · ")+project.titulo;
-     documentEntries.push({...project,id,tipo:type,path,titulo:title,url:blogUrl(repo,path),descricao:kind==="readme"?project.descricao:"Documentação técnica deste projeto."});
+     const info=repo.preparedDetails?.[path];
+     documentEntries.push({...project,id,tipo:type,path,titulo:title,url:blogUrl(repo,path),descricao:kind==="readme"?project.descricao:"Documentação técnica deste projeto.",readmeTitle:info?.title||"",readmeSummary:info?.summary||""});
    }
  }
  function updateEntries(){
@@ -415,7 +418,11 @@
      for(const repo of aggregate){
        if(typeof repo?.name!=="string"||!approved.has(repo.name.toLowerCase()))continue;
        const project=toPublication(repo);
-       if(project){repositoryMeta.set(repo.name.toLowerCase(),repo);publicProjects.push(project);}
+       if(project){
+         const item=manifest?.repos?.[repo.name];
+         if(item&&item.pushed_at===(repo.pushed_at||"")&&item.branch===(repo.default_branch||"main")){repo.preparedDetails=item.details||{};repo.docPaths=item.paths||{}; const info=repo.preparedDetails[repo.docPaths.readme];if(info){project.readmeTitle=info.title;project.readmeSummary=info.summary;}}
+         repositoryMeta.set(repo.name.toLowerCase(),repo);publicProjects.push(project);
+       }
      }
      applyManualCategories(manifest);setHighlights(manifest);
      let remaining=[];

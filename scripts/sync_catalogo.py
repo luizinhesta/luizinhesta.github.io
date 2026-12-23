@@ -3,6 +3,7 @@
 import json, os, re, urllib.request, urllib.parse, urllib.error, unicodedata, sys
 from html.parser import HTMLParser
 from pathlib import Path
+from otimizar_capas import enrich
 
 OWNER = "luizinhesta"
 OUT = Path("assets/documentos.json")
@@ -246,6 +247,7 @@ def main():
             index[name] = {"pushed_at": revision, "branch": branch, "paths_version": 2, "paths": paths}
         except (urllib.error.URLError, TimeoutError, KeyError, ValueError) as exc:
             print(f"Documento indisponível para {name}: {type(exc).__name__}", file=sys.stderr)
+    enrich(OWNER, repos, index)
     try:
         featured = find_featured(repos)
         status = "ok"
