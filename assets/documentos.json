@@ -334,7 +334,7 @@
   "repos": {
     "AWS-Backup": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "ARQUITETURA.md": {
           "images": [],
@@ -346,6 +346,7 @@
           "images": [
             {
               "alt": "Descrição da imagem",
+              "small": "assets/capas/0cc66d2f184e5f0ede0abe2807c077bf.webp",
               "url": "assets/capas/917e390543216ce3cda4f5f070a659ce.webp"
             },
             {
@@ -389,6 +390,7 @@
           "images": [
             {
               "alt": "Descrição da imagem",
+              "small": "assets/capas/1f0c462f591d0611fa92b396b1804e57.webp",
               "url": "assets/capas/5af46f9319358f1912b9eb99ca251335.webp"
             },
             {
@@ -420,12 +422,13 @@
     },
     "AWS-Certificate-Manager": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "ARQUITETURA.md": {
           "images": [
             {
               "alt": "Como funciona um certificado digital TLS/HTTPS: acesso ao site, envio do certificado, validação, estabelecimento da chave de sessão e comunicação segura",
+              "small": "assets/capas/19a7c3ec3f99f8add9a312c1dd28def5.webp",
               "url": "assets/capas/80ba98380d806cc32e84c2af5b3c5a9d.webp"
             },
             {
@@ -469,6 +472,7 @@
           "images": [
             {
               "alt": "Security Group do ALB com regras de entrada 443 e 80",
+              "small": "assets/capas/917daff2811d429d431c75b39cc7c274.webp",
               "url": "assets/capas/894e1e16e98272cb8268afb08d4063c9.webp"
             },
             {
@@ -512,6 +516,7 @@
           "images": [
             {
               "alt": "AWS Certificate Manager - SSL/TLS na Prática",
+              "small": "assets/capas/ca6dc0f3d4e53066048ddacea8451ec3.webp",
               "url": "assets/capas/6f7b83b212c4bbbd56df1d0e3abc8707.webp"
             },
             {
@@ -563,12 +568,13 @@
     },
     "AWS-Cloud-Trail": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "README.md": {
           "images": [
             {
               "alt": "Objetivos",
+              "small": "assets/capas/968521a409078566c57f11e61f7cb446.webp",
               "url": "assets/capas/a6e9b63492aa8ff91865a4db094a7692.webp"
             },
             {
@@ -589,12 +595,13 @@
     },
     "AWS-DynamoDB-Backup-Recovery": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "ARQUITETURA.md": {
           "images": [
             {
               "alt": "Infográfico \"Como funciona\": problema, acesso, arquitetura, dados, backup, segurança, implantação, serviços, validação e benefícios",
+              "small": "assets/capas/31e9af4fd6c4bce19d27fb99126cafc2.webp",
               "url": "assets/capas/c68492ba8c7b82db8fc57e02e6e26b05.webp"
             },
             {
@@ -614,6 +621,7 @@
           "images": [
             {
               "alt": "Políticas lab-dynamodb-politica-* criadas no IAM",
+              "small": "assets/capas/1f315e55633fdc618b51d1d8e5a89bb7.webp",
               "url": "assets/capas/2a6e61902508db979349054ee2aa13af.webp"
             },
             {
@@ -657,6 +665,7 @@
           "images": [
             {
               "alt": "Capa do projeto: Amazon DynamoDB, backups e recuperação de dados na AWS",
+              "small": "assets/capas/e2cdf7a833ed2128bcce61c0cc94e205.webp",
               "url": "assets/capas/fc73d320925aa4e2a6e5a806517496a4.webp"
             },
             {
@@ -696,12 +705,13 @@
     },
     "AWS-Elastic-Beanstalk": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "IMPLANTACAO-AWS.md": {
           "images": [
             {
               "alt": "Arquitetura completa do projeto",
+              "small": "assets/capas/d7955214a5fea3099528ae9496059a50.webp",
               "url": "assets/capas/2d430e4b05c690c8fa33cf5757742611.webp"
             },
             {
@@ -745,6 +755,7 @@
           "images": [
             {
               "alt": "Capa do projeto AWS Elastic Beanstalk",
+              "small": "assets/capas/9adb6a9e0cfd7b4e51670c4488a1c7de.webp",
               "url": "assets/capas/f1eee6f830783ec9ba66e90dfca52dbc.webp"
             },
             {
@@ -794,12 +805,13 @@
     },
     "AWS-KMS": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "IMPLANTACAO.md": {
           "images": [
             {
               "alt": "Objetivos",
+              "small": "assets/capas/48f3ea3b69db103a9f2ce96ff6b6f980.webp",
               "url": "assets/capas/875eed6b72536ea66dcd5d0687abbef9.webp"
             },
             {
@@ -843,6 +855,7 @@
           "images": [
             {
               "alt": "Objetivos",
+              "small": "assets/capas/0bc5f05745a44f40765ae2a4180ce01d.webp",
               "url": "assets/capas/ac48e6b4208494b3745601051e9f82cc.webp"
             },
             {
@@ -892,7 +905,7 @@
     },
     "AWS-Network-Load-Balancer": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "ARQUITETURA.md": {
           "images": [],
@@ -904,6 +917,7 @@
           "images": [
             {
               "alt": "Objeto",
+              "small": "assets/capas/560c7e77e0a81c6ed786904db37b0072.webp",
               "url": "assets/capas/57559d6123e6f5145117d376a7b7f74b.webp"
             },
             {
@@ -947,6 +961,7 @@
           "images": [
             {
               "alt": "Capa",
+              "small": "assets/capas/1127c31fa9c9d62e453da0dd88d6d626.webp",
               "url": "assets/capas/03cc2f0279d1936749ee1022424d3957.webp"
             },
             {
@@ -997,12 +1012,13 @@
     },
     "AWS-Organizations-na-Pratica": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "README.md": {
           "images": [
             {
               "alt": "AWS Organizations - Estrutura",
+              "small": "assets/capas/b82238e91f08e5713921580ed812601d.webp",
               "url": "assets/capas/d6e2cdcbc57074dfe12950fb3f3a92c8.webp"
             },
             {
@@ -1027,7 +1043,7 @@
     },
     "AWS-Secrets-Manager": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "ARQUITETURA.md": {
           "images": [],
@@ -1039,6 +1055,7 @@
           "images": [
             {
               "alt": "Segredo prod/app/db criado no Secrets Manager, cifrado com aws/secretsmanager",
+              "small": "assets/capas/af930665255146e941de590e8a4f6a5f.webp",
               "url": "assets/capas/dfaf01bf4fa0e851b6aa62e8fa584d8b.webp"
             },
             {
@@ -1082,6 +1099,7 @@
           "images": [
             {
               "alt": "Capa",
+              "small": "assets/capas/8c51ed805d83f6614635d6f02637944e.webp",
               "url": "assets/capas/9fe9ed4ffac3cc8058b9252e5a5eee99.webp"
             },
             {
@@ -1133,12 +1151,13 @@
     },
     "AWS-Step-Functions": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "ARQUITETURA.md": {
           "images": [
             {
               "alt": "Arquitetura consolidada: dashboard, API, orquestração, persistência e observabilidade.",
+              "small": "assets/capas/b24b3be1be86d869deadb2bfe642ba39.webp",
               "url": "assets/capas/38c16d1a86837880af0790f29a3885d0.webp"
             },
             {
@@ -1170,6 +1189,7 @@
           "images": [
             {
               "alt": "Tabela do projeto no DynamoDB.",
+              "small": "assets/capas/b620982f913cc2b4c83a1231e9b3de8b.webp",
               "url": "assets/capas/7890a18dee4794842466d8aded235366.webp"
             },
             {
@@ -1213,6 +1233,7 @@
           "images": [
             {
               "alt": "Capa do projeto: orquestração de pedidos com AWS Step Functions.",
+              "small": "assets/capas/0d4243ddbfa4e3628c4bc198c170c595.webp",
               "url": "assets/capas/220729c7005b9f9cae741e9833e56eaa.webp"
             },
             {
@@ -1255,12 +1276,13 @@
     },
     "AWS-Storage-Gateway": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "README.md": {
           "images": [
             {
               "alt": "Objetivos",
+              "small": "assets/capas/a4fa8cd342adb1523ea2f0486892f29f.webp",
               "url": "assets/capas/b482426f042f32d9e2e605d020628afc.webp"
             },
             {
@@ -1323,12 +1345,13 @@
     },
     "AWS-Systems-Manager": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "ARQUITETURA.md": {
           "images": [
             {
               "alt": "Infográfico da arquitetura do projeto: problema, antes e depois, fluxo e benefícios",
+              "small": "assets/capas/d626a9da33be40aedd91421e7db2c761.webp",
               "url": "assets/capas/f3098954a9810ad8690cd094faae5a09.webp"
             },
             {
@@ -1348,6 +1371,7 @@
           "images": [
             {
               "alt": "Diagrama da arquitetura: Systems Manager, duas EC2 em zonas diferentes, Parameter Store, KMS e função IAM",
+              "small": "assets/capas/9e260f65add9f9e05aef447de9614e6c.webp",
               "url": "assets/capas/645685b76980077a5d859aa54a461526.webp"
             },
             {
@@ -1391,6 +1415,7 @@
           "images": [
             {
               "alt": "Capa do projeto: AWS Systems Manager, acesso sem SSH, automação e segredos",
+              "small": "assets/capas/324dfa4d0cd65a957131d2448d4ab2cf.webp",
               "url": "assets/capas/a3b0c59e704a2842dc24f6d93ae662fc.webp"
             },
             {
@@ -1441,12 +1466,13 @@
     },
     "AWS-Transfer-Family-Chave-SSH": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "ARQUITETURA.md": {
           "images": [
             {
               "alt": "Diagrama da arquitetura do Projeto 01: usuário, Internet Gateway, VPC com 2 zonas, Transfer Family, S3, IAM e CloudWatch",
+              "small": "assets/capas/95b066bfb77ce8796af1912ddf1501cd.webp",
               "url": "assets/capas/37d238b22cbf0e44e6c3a133072e896b.webp"
             },
             {
@@ -1466,6 +1492,7 @@
           "images": [
             {
               "alt": "VPC transfer-demo-vpc criada, com 2 sub-redes públicas e 2 privadas (mapa de recursos).",
+              "small": "assets/capas/fbfe627691cfb1494671c86ec7fc5ae2.webp",
               "url": "assets/capas/6aac5939344f5a26e28373703278185d.webp"
             },
             {
@@ -1509,6 +1536,7 @@
           "images": [
             {
               "alt": "Capa: AWS Transfer Family, SFTP com chave SSH",
+              "small": "assets/capas/ef76847bac142d145ed04b89e30746d7.webp",
               "url": "assets/capas/754b77dee923e17704a2c8f5a57e8d32.webp"
             },
             {
@@ -1540,12 +1568,13 @@
     },
     "AWS-Transfer-Family_-_Lambda-Secrets-Manager": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "ARQUITETURA.md": {
           "images": [
             {
               "alt": "Diagrama da arquitetura do Projeto 02: usuário, Internet Gateway, VPC com 2 zonas, Transfer Family, Lambda, Secrets Manager, S3, IAM e CloudWatch",
+              "small": "assets/capas/f53e19cea0aee2b5ecd49a10b07cc990.webp",
               "url": "assets/capas/4837eceb7e0cae1ea8b4a5251e870f5c.webp"
             },
             {
@@ -1565,6 +1594,7 @@
           "images": [
             {
               "alt": "Grupo de segurança com a regra de entrada SSH (porta 22) liberada só para o seu IP.",
+              "small": "assets/capas/0e0c1672714473a1a4189944be6543a8.webp",
               "url": "assets/capas/373e09252c984fb57fccc4bea0477539.webp"
             },
             {
@@ -1608,6 +1638,7 @@
           "images": [
             {
               "alt": "Capa: AWS Transfer Family, SFTP com usuário e senha",
+              "small": "assets/capas/f6e77cee545883421c3b282e02b08cc7.webp",
               "url": "assets/capas/7d889e6637f133110237d563e328e497.webp"
             },
             {
@@ -1639,12 +1670,13 @@
     },
     "AWS-Trusted-Advisor": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "README.md": {
           "images": [
             {
               "alt": "Objetivos",
+              "small": "assets/capas/08c38243b3a2b8a0285d0cea0c864feb.webp",
               "url": "assets/capas/425472cc71425eb2c7f8dfd58d50c5b0.webp"
             },
             {
@@ -1669,12 +1701,13 @@
     },
     "AWS-VPC-Endpoints": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "ARQUITETURA.md": {
           "images": [
             {
               "alt": "Descrição da imagem",
+              "small": "assets/capas/54dbc4ae27683b0e6869d675628e4669.webp",
               "url": "assets/capas/c14e86eb416cd1a66b3d349d62a47efc.webp"
             },
             {
@@ -1694,6 +1727,7 @@
           "images": [
             {
               "alt": "Descrição da imagem",
+              "small": "assets/capas/5b9efee0ef58aa851f67ebd166d1ad9c.webp",
               "url": "assets/capas/f2bea5919e7c09f19a7edea9447782f6.webp"
             },
             {
@@ -1737,6 +1771,7 @@
           "images": [
             {
               "alt": "Descrição da imagem",
+              "small": "assets/capas/c0443d15e8d48d7e9f970fb59223df10.webp",
               "url": "assets/capas/9d3a2f6f0bbd8e2c322a02e867d87850.webp"
             },
             {
@@ -1771,12 +1806,13 @@
     },
     "AWS-VPN-Site-to-Site-para-PfSense": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "README.md": {
           "images": [
             {
               "alt": "",
+              "small": "assets/capas/0e3bb9783d1e8c0afb67531b0bb826d4.webp",
               "url": "assets/capas/ed4e38de50ac9a970d89cc41626e8fd5.webp"
             },
             {
@@ -1813,7 +1849,7 @@
     },
     "AWS-WAF-com-APIGateway": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "ARQUITETURA.md": {
           "images": [],
@@ -1825,6 +1861,7 @@
           "images": [
             {
               "alt": "Descrição da imagem",
+              "small": "assets/capas/2d5696b6ac7a39cd6526b567a36b2cdd.webp",
               "url": "assets/capas/cc59ab0539666e107e4e0b8f045a6e04.webp"
             },
             {
@@ -1882,7 +1919,7 @@
     },
     "AWS-WAF-com-Application-Load-Balancer": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "ARQUITETURA.md": {
           "images": [],
@@ -1894,6 +1931,7 @@
           "images": [
             {
               "alt": "Descrição da imagem",
+              "small": "assets/capas/2c830fbd7aea7a1cad137e0f1045c5d0.webp",
               "url": "assets/capas/2f128a8586b00288c8a5dba26e5103b3.webp"
             },
             {
@@ -1937,6 +1975,7 @@
           "images": [
             {
               "alt": "Descrição da imagem",
+              "small": "assets/capas/c58c96ef16051168a6609323b6c3ea7c.webp",
               "url": "assets/capas/c2452238f02c64e83495786662149de4.webp"
             },
             {
@@ -1967,7 +2006,7 @@
     },
     "AWS-WAF-com-CloudFront": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "ARQUITETURA.md": {
           "images": [],
@@ -1979,6 +2018,7 @@
           "images": [
             {
               "alt": "Descrição da imagem",
+              "small": "assets/capas/1d4a1627ea12dcab2d66a5a3f076a40c.webp",
               "url": "assets/capas/ea9f447d8d1ea1f143da1a94f16c41ce.webp"
             },
             {
@@ -2022,6 +2062,7 @@
           "images": [
             {
               "alt": "Descrição da imagem",
+              "small": "assets/capas/39c1823b5e6ff948dc86f7127b3fe127.webp",
               "url": "assets/capas/47e889e4d9fad66e44b1cca005bcc115.webp"
             },
             {
@@ -2052,12 +2093,13 @@
     },
     "AWS-Well-Architected-Tool": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "README.md": {
           "images": [
             {
               "alt": "Objetivos",
+              "small": "assets/capas/23c2bdb891ded1a9bd9c0671fcdbc896.webp",
               "url": "assets/capas/9d671e7edd1da2a66314c112b6b15280.webp"
             },
             {
@@ -2086,12 +2128,13 @@
     },
     "Amazon-APIGateway": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "README.md": {
           "images": [
             {
               "alt": "API Gateway",
+              "small": "assets/capas/496a0c2286726340f24c466181e42ae2.webp",
               "url": "assets/capas/66206a0dee0b293c22253d9a7de376a3.webp"
             },
             {
@@ -2136,7 +2179,7 @@
     },
     "Amazon-Aurora-Resilience": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "ARQUITETURA.md": {
           "images": [],
@@ -2148,6 +2191,7 @@
           "images": [
             {
               "alt": "Descrição da imagem",
+              "small": "assets/capas/d86ac17f217d432f9833fbb689746ce6.webp",
               "url": "assets/capas/af4986760e51c6d8afad6c057bb8cd80.webp"
             },
             {
@@ -2191,6 +2235,7 @@
           "images": [
             {
               "alt": "Descrição da imagem",
+              "small": "assets/capas/6813eb46be7342f074bd37286f06970a.webp",
               "url": "assets/capas/4639470158f791611e194f5b9c55ad09.webp"
             },
             {
@@ -2226,12 +2271,13 @@
     },
     "Amazon-Bedrock-Chat-IA": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "README.md": {
           "images": [
             {
               "alt": "Visão Geral",
+              "small": "assets/capas/b0503ccb3a8850caddd6d4068994e87c.webp",
               "url": "assets/capas/f9c3abb91421ba51954b70bc5de5867c.webp"
             },
             {
@@ -2260,12 +2306,13 @@
     },
     "Amazon-Bedrock-Transcribe-Polly": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "README.md": {
           "images": [
             {
               "alt": "Descrição da imagem",
+              "small": "assets/capas/e47e855d92475e0f222c2033355cb6a6.webp",
               "url": "assets/capas/b080e043957edb4fdd752ef50a72c86b.webp"
             },
             {
@@ -2301,12 +2348,13 @@
     },
     "Amazon-CloudFront": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "README.md": {
           "images": [
             {
               "alt": "CloudFront",
+              "small": "assets/capas/94db1c5bcb7f5d6e4280f0ff5059ead1.webp",
               "url": "assets/capas/a7bf1c0e32b7940970e659c720c0bf52.webp"
             },
             {
@@ -2331,12 +2379,13 @@
     },
     "Amazon-CloudWatch": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "README.md": {
           "images": [
             {
               "alt": "Objetivos",
+              "small": "assets/capas/2e2b69c1bb8d55eacfd68acb26a80485.webp",
               "url": "assets/capas/48771b149bae4c5064e400de7c1000ef.webp"
             },
             {
@@ -2361,12 +2410,13 @@
     },
     "Amazon-CloudWatch-2": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "README.md": {
           "images": [
             {
               "alt": "Objetivos",
+              "small": "assets/capas/93099216e3db58701a46cbfe260f8693.webp",
               "url": "assets/capas/26d00cbaab1a5d8e71cdc0dd83811b70.webp"
             },
             {
@@ -2395,12 +2445,13 @@
     },
     "Amazon-CloudWatch-3": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "README.md": {
           "images": [
             {
               "alt": "Objetivos",
+              "small": "assets/capas/35d151ce8a4dda6626b7dc56d361708d.webp",
               "url": "assets/capas/4032f9f80c66ac945eb97c7bc10d6589.webp"
             },
             {
@@ -2425,7 +2476,7 @@
     },
     "Amazon-Cognito": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "ARQUITETURA.md": {
           "images": [],
@@ -2437,6 +2488,7 @@
           "images": [
             {
               "alt": "Objeto",
+              "small": "assets/capas/9da482ee3809f22811f08b738492b9df.webp",
               "url": "assets/capas/68c2da00106a215565162a543ec9fa15.webp"
             },
             {
@@ -2480,6 +2532,7 @@
           "images": [
             {
               "alt": "Objeto",
+              "small": "assets/capas/88170b084a1d6343f9b4f0fda8fb727f.webp",
               "url": "assets/capas/ab2104eb94115573b29bd4f01bdd41d3.webp"
             },
             {
@@ -2530,12 +2583,13 @@
     },
     "Amazon-Data-Firehose": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "ARQUITETURA.md": {
           "images": [
             {
               "alt": "Arquitetura técnica da infraestrutura AWS, de ponta a ponta.",
+              "small": "assets/capas/5903a431f25ca96f8df4ce944c4f15d4.webp",
               "url": "assets/capas/d48156e1c65ad622bc2569c31a8877ad.webp"
             },
             {
@@ -2563,6 +2617,7 @@
           "images": [
             {
               "alt": "Bucket de dados do Firehose no S3, com as pastas de dados e de erros.",
+              "small": "assets/capas/a1d01ee41d4a843e67de9dd98ea2b5c7.webp",
               "url": "assets/capas/ab2d535ff39bf1cf6529867020b4e506.webp"
             },
             {
@@ -2606,6 +2661,7 @@
           "images": [
             {
               "alt": "Capa do projeto: Entrega de Vendas no S3 com Amazon Data Firehose.",
+              "small": "assets/capas/b30f7736e11bd3b97c81a7b3372b8459.webp",
               "url": "assets/capas/c0b3991cfaa6e7e276ee7805a3e3b613.webp"
             },
             {
@@ -2640,12 +2696,13 @@
     },
     "Amazon-DynamoDB": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "README.md": {
           "images": [
             {
               "alt": "API Gateway",
+              "small": "assets/capas/7b599fa8a495ea28e8d6b09d5324c140.webp",
               "url": "assets/capas/7fa024086636bd686dda4ba613c30519.webp"
             },
             {
@@ -2670,12 +2727,13 @@
     },
     "Amazon-DynamoDB-Global-Tables": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "ARQUITETURA.md": {
           "images": [
             {
               "alt": "Arquitetura do TechStore Global: Route 53, CloudFront, S3, API Gateway, Lambda e DynamoDB Global Tables em us-east-1 e sa-east-1",
+              "small": "assets/capas/18bd0c50a163bc8deba044e70cad6567.webp",
               "url": "assets/capas/009c5f00c60e3ecc90cb43dcdbb15757.webp"
             },
             {
@@ -2719,6 +2777,7 @@
           "images": [
             {
               "alt": "Tabelas DynamoDB em us-east-1",
+              "small": "assets/capas/ad3b809db6858ca5d40f2975febee313.webp",
               "url": "assets/capas/1dfca31b8d35c23b0c2cf623a2da5cd3.webp"
             },
             {
@@ -2762,6 +2821,7 @@
           "images": [
             {
               "alt": "Capa: TechStore Global, Amazon DynamoDB Global Tables, e-commerce multirregional em ativo-ativo",
+              "small": "assets/capas/628483fcde2b7bfd9667ae030ce27110.webp",
               "url": "assets/capas/b6b1d6ac5737219f86ecbec67f299d37.webp"
             },
             {
@@ -2801,7 +2861,7 @@
     },
     "Amazon-DynamoDB-Recovery": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "ARQUITETURA.md": {
           "images": [],
@@ -2813,6 +2873,7 @@
           "images": [
             {
               "alt": "Descrição da imagem",
+              "small": "assets/capas/6709df1a8b5ecc01546c7eb6b8bb1b30.webp",
               "url": "assets/capas/a98f12879c6249c1153cf1b5a1a5a342.webp"
             },
             {
@@ -2856,6 +2917,7 @@
           "images": [
             {
               "alt": "Descrição da imagem",
+              "small": "assets/capas/9c6139898af2de1ceaf3941a149b8565.webp",
               "url": "assets/capas/53de1dc66ce8432b9b075ebacc3921fd.webp"
             },
             {
@@ -2891,12 +2953,13 @@
     },
     "Amazon-ECR": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "README.md": {
           "images": [
             {
               "alt": "Capa do Projeto",
+              "small": "assets/capas/9937242e7bce792aefaae39decf10e52.webp",
               "url": "assets/capas/7d9e5af5adce07680ea72cd9c1ce8d07.webp"
             },
             {
@@ -2921,12 +2984,13 @@
     },
     "Amazon-ECS": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "README.md": {
           "images": [
             {
               "alt": "Amazon ECS",
+              "small": "assets/capas/525bc021901d31d1c2f46015cbbc95a9.webp",
               "url": "assets/capas/f58cb5ba432ce2e329f339b5b3c2d6c2.webp"
             },
             {
@@ -2947,7 +3011,7 @@
     },
     "Amazon-ElastiCache": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "ARQUITETURA.md": {
           "images": [],
@@ -2959,6 +3023,7 @@
           "images": [
             {
               "alt": "Descrição da imagem",
+              "small": "assets/capas/417fc1ea0214b3576e7f6017e25b342c.webp",
               "url": "assets/capas/ecb054f988654a25a81e111cfc64247f.webp"
             },
             {
@@ -3002,6 +3067,7 @@
           "images": [
             {
               "alt": "Objeto",
+              "small": "assets/capas/eb5313803d62a79552c1e1dd15e487d4.webp",
               "url": "assets/capas/7f0fe862c154c46ec7dda37c88fb23c6.webp"
             },
             {
@@ -3052,12 +3118,13 @@
     },
     "Amazon-EventBridge": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "ARQUITETURA.md": {
           "images": [
             {
               "alt": "Arquitetura AWS de ponta a ponta: Cognito, CloudFront, API Gateway, Lambda, EventBridge, SQS, SNS, CloudWatch, DynamoDB, Scheduler e Archive.",
+              "small": "assets/capas/c8afed5e5d0d97781b52d84fb5174fb9.webp",
               "url": "assets/capas/420a208e5f5c93651b684603c162591f.webp"
             },
             {
@@ -3101,6 +3168,7 @@
           "images": [
             {
               "alt": "Tabela de log de processo no DynamoDB: chave de partição runId, chave de classificação sk e capacidade sob demanda.",
+              "small": "assets/capas/a4095cdc1c0464d63a0f7779fef8749d.webp",
               "url": "assets/capas/9453e4410d05737fd36bf4101034d09e.webp"
             },
             {
@@ -3144,6 +3212,7 @@
           "images": [
             {
               "alt": "Capa do projeto: Integração Serverless de Pedidos com Amazon EventBridge.",
+              "small": "assets/capas/b913b1a7b48ec6bfad0a0641457fd879.webp",
               "url": "assets/capas/a2cefd8f87ae305264ea7e7b8bad5de1.webp"
             },
             {
@@ -3187,12 +3256,13 @@
     },
     "Amazon-Inspector": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "README.md": {
           "images": [
             {
               "alt": "Objetivos",
+              "small": "assets/capas/9a2eda6918a222443ba23144a4b97544.webp",
               "url": "assets/capas/6e9b999cfad789cf1c113db8c4a1db19.webp"
             },
             {
@@ -3213,12 +3283,13 @@
     },
     "Amazon-Kinesis-Data-Streams": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "ARQUITETURA.md": {
           "images": [
             {
               "alt": "Arquitetura técnica da infraestrutura AWS, de ponta a ponta.",
+              "small": "assets/capas/2ef76f24e43cc367684072bc78c76a1d.webp",
               "url": "assets/capas/bd867bf91d393071c6dcf157930cd0b1.webp"
             },
             {
@@ -3246,6 +3317,7 @@
           "images": [
             {
               "alt": "Resumo do fluxo de dados no Kinesis: status Ativo, modo Provisionado e retenção de 1 dia.",
+              "small": "assets/capas/1a005229bbbdb228386d21b91918627a.webp",
               "url": "assets/capas/982b661537b36f55bfa22f106295622b.webp"
             },
             {
@@ -3289,6 +3361,7 @@
           "images": [
             {
               "alt": "Capa do projeto: Telemetria de Entregas em Streaming com Amazon Kinesis Data Streams.",
+              "small": "assets/capas/d43e15e45a8071560138377e85858640.webp",
               "url": "assets/capas/f533f093dd569135064ae72ca5234b64.webp"
             },
             {
@@ -3323,12 +3396,13 @@
     },
     "Amazon-Lambda": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "README.md": {
           "images": [
             {
               "alt": "Lambda",
+              "small": "assets/capas/6c30050f20ca923f1b9478022432ba6e.webp",
               "url": "assets/capas/99b8055d8976ffe43d600500ce3955a4.webp"
             },
             {
@@ -3353,12 +3427,13 @@
     },
     "Amazon-RDS": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "README.md": {
           "images": [
             {
               "alt": "Objetivo",
+              "small": "assets/capas/0e0283c74458f854eded3ebd0b26de84.webp",
               "url": "assets/capas/2968d1a4f2c3151fb13b4db7a5f7395b.webp"
             },
             {
@@ -3383,7 +3458,7 @@
     },
     "Amazon-RDS-Resilience": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "ARQUITETURA.md": {
           "images": [],
@@ -3395,6 +3470,7 @@
           "images": [
             {
               "alt": "Descrição da imagem",
+              "small": "assets/capas/b2238df4bdb620a7cf659829c5354050.webp",
               "url": "assets/capas/ad4573a145ec669d9b10b11341b8b27a.webp"
             },
             {
@@ -3438,6 +3514,7 @@
           "images": [
             {
               "alt": "Descrição da imagem",
+              "small": "assets/capas/5fe3aeb455c726b64ce97dbe5854f7ce.webp",
               "url": "assets/capas/9bf10bcd744f97e59beaaf622fa8b7bb.webp"
             },
             {
@@ -3469,12 +3546,13 @@
     },
     "Amazon-Route-53-na-pratica": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "ARQUITETURA.md": {
           "images": [
             {
               "alt": "Arquitetura 1: visão geral por blocos (contexto, fluxo, zona, infraestrutura, políticas, Health Checks, DNS privado e segurança)",
+              "small": "assets/capas/1bbfcce860212e0aae7ba2b1fc157d87.webp",
               "url": "assets/capas/ab4a5d1f96223e727af7f959f1873ea1.webp"
             },
             {
@@ -3510,6 +3588,7 @@
           "images": [
             {
               "alt": "Lista dos intervalos de IP ROUTE53_HEALTHCHECKS no PowerShell",
+              "small": "assets/capas/9f84c1dfed757a4091860faf684623f4.webp",
               "url": "assets/capas/3dedc6906703ebf44e0b98e3b8251a46.webp"
             },
             {
@@ -3553,6 +3632,7 @@
           "images": [
             {
               "alt": "Amazon Route 53: DNS, políticas de roteamento e Health Checks na AWS",
+              "small": "assets/capas/40bf62e55e166966e2b47a8bcc7c5ca6.webp",
               "url": "assets/capas/0c12233eb730dc0a6c7d93df4d7027c9.webp"
             },
             {
@@ -3604,12 +3684,13 @@
     },
     "Amazon-Route53-AWSCertificateManager": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "README.md": {
           "images": [
             {
               "alt": "Route 53",
+              "small": "assets/capas/cb7b496ad77e3d4fd18557a33b7040d9.webp",
               "url": "assets/capas/214ab6a1cc0bab6ab70463a2acadac49.webp"
             },
             {
@@ -3630,12 +3711,13 @@
     },
     "Amazon-S3": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "README.md": {
           "images": [
             {
               "alt": "Amazon S3",
+              "small": "assets/capas/e305e4f0d311f1454c869dbc47c87afc.webp",
               "url": "assets/capas/abff68d2ef49db3d91e983912a5ecff8.webp"
             },
             {
@@ -3660,7 +3742,7 @@
     },
     "Amazon-S3-Armazenamento": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "ARQUITETURA.md": {
           "images": [],
@@ -3672,6 +3754,7 @@
           "images": [
             {
               "alt": "Objetivos",
+              "small": "assets/capas/7ef62e0db55c3c2cca33131bb5f4a22b.webp",
               "url": "assets/capas/283546a6317f803a2e24f07178de71cd.webp"
             },
             {
@@ -3715,6 +3798,7 @@
           "images": [
             {
               "alt": "Objetivos",
+              "small": "assets/capas/599451539cd718ce9b246f2a0c870d71.webp",
               "url": "assets/capas/ba28e8f7610868cef2cd5f3a84502f9f.webp"
             },
             {
@@ -3765,7 +3849,7 @@
     },
     "Amazon-S3-Cofre-de-documentos-Seguro": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "ARQUITETURA.md": {
           "images": [],
@@ -3777,6 +3861,7 @@
           "images": [
             {
               "alt": "Descrição da imagem",
+              "small": "assets/capas/aa9655e305e614739a0ba38b359b0ada.webp",
               "url": "assets/capas/49a80e72248f3070d09843915aee6cea.webp"
             },
             {
@@ -3834,7 +3919,7 @@
     },
     "Amazon-SNS": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "IMPLANTACAO.md": {
           "images": [],
@@ -3846,6 +3931,7 @@
           "images": [
             {
               "alt": "Objetivos",
+              "small": "assets/capas/fcf889988cd9048002219a1175a00c79.webp",
               "url": "assets/capas/79a32856d8eb5c2fb6040c38120659a9.webp"
             },
             {
@@ -3895,12 +3981,13 @@
     },
     "Amazon-SNS-2": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "ARQUITETURA.md": {
           "images": [
             {
               "alt": "Descrição da imagem",
+              "small": "assets/capas/e7e9562284c808b75cbc3126619009a5.webp",
               "url": "assets/capas/7aeb460a6e5427487eb97d30adbabb1e.webp"
             },
             {
@@ -3936,6 +4023,7 @@
           "images": [
             {
               "alt": "Descrição da imagem",
+              "small": "assets/capas/e7e9562284c808b75cbc3126619009a5.webp",
               "url": "assets/capas/7aeb460a6e5427487eb97d30adbabb1e.webp"
             },
             {
@@ -3979,6 +4067,7 @@
           "images": [
             {
               "alt": "Descrição da imagem",
+              "small": "assets/capas/f53a5555fcd10058315e7e32a1beb4a5.webp",
               "url": "assets/capas/454133def482477b01d4a24e06f5f301.webp"
             },
             {
@@ -4030,12 +4119,13 @@
     },
     "Amazon-SQS": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "README.md": {
           "images": [
             {
               "alt": "Objetivos",
+              "small": "assets/capas/992471033f73b6ebd73937759e7d941a.webp",
               "url": "assets/capas/e4d9509ef35c96a26750251df67f0bfa.webp"
             },
             {
@@ -4084,12 +4174,13 @@
     },
     "Amazon-SQS-2": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "ARQUITETURA.md": {
           "images": [
             {
               "alt": "Visão geral da arquitetura do laboratório",
+              "small": "assets/capas/df8956dca4efd3e38356b6aa2e510caf.webp",
               "url": "assets/capas/2caec4076b2596eb86e428b7ecedc5e8.webp"
             },
             {
@@ -4109,6 +4200,7 @@
           "images": [
             {
               "alt": "Lista das quatro filas SQS criadas",
+              "small": "assets/capas/717b66dcb80a70ec7ebf48ae68fdbc4e.webp",
               "url": "assets/capas/a25dc3580594a63c1f214005c49831e3.webp"
             },
             {
@@ -4152,6 +4244,7 @@
           "images": [
             {
               "alt": "Amazon SQS — Desacoplamento e Processamento Assíncrono",
+              "small": "assets/capas/f76de0b28d2bcead7b7b142d9ef7d557.webp",
               "url": "assets/capas/ca1abd4a51144bf8d6f78a54345b5708.webp"
             },
             {
@@ -4195,7 +4288,7 @@
     },
     "Amazon_RDS_e_AWS_Backup": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "ARQUITETURA.md": {
           "images": [],
@@ -4207,6 +4300,7 @@
           "images": [
             {
               "alt": "Descrição da imagem",
+              "small": "assets/capas/9b86b179ca2fa64f9a6c908461ff8e28.webp",
               "url": "assets/capas/0d4a945be4879b1c9190e055be2548a2.webp"
             },
             {
@@ -4250,6 +4344,7 @@
           "images": [
             {
               "alt": "Descrição da imagem",
+              "small": "assets/capas/683c4645dc71d7e8085994574ce692a5.webp",
               "url": "assets/capas/675d20eedccd3b8f7a913ef4a93a737a.webp"
             },
             {
@@ -4280,12 +4375,13 @@
     },
     "IAM-Roles-VS-Policies": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "README.md": {
           "images": [
             {
               "alt": "HTTP Status Code",
+              "small": "assets/capas/d102db6f60b1df8e4bd664cf98e9d25e.webp",
               "url": "assets/capas/0f043f689ffde56c7823a22ad3f5b4a0.webp"
             },
             {
@@ -4306,7 +4402,7 @@
     },
     "Pipeline-CI-CD-Jenkins-e-Docker": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "README.md": {
           "images": [],
@@ -4323,12 +4419,13 @@
     },
     "Projeto-CloudTreinamentoMeuSite": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "README.md": {
           "images": [
             {
               "alt": "Objetivos",
+              "small": "assets/capas/d60d10fcdbc6ef65b818830035eb2081.webp",
               "url": "assets/capas/64c2d39351a922d37bf367e94650936b.webp"
             },
             {
@@ -4377,12 +4474,13 @@
     },
     "aws-delivery-online": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "README.md": {
           "images": [
             {
               "alt": "",
+              "small": "assets/capas/dbbc8795f8bc1e7bb0242b3693f5a580.webp",
               "url": "assets/capas/b1b6e14eb2b7e1d98137a4ae9579e968.webp"
             },
             {
@@ -4431,7 +4529,7 @@
     },
     "aws-delivery-online-Project2": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "README.md": {
           "images": [],
@@ -4448,7 +4546,7 @@
     },
     "aws-zabbix-grafana": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "README.md": {
           "images": [],
@@ -4465,12 +4563,13 @@
     },
     "git-branch-codecommit": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "README.md": {
           "images": [
             {
               "alt": "HTTP Status Code",
+              "small": "assets/capas/8f1b8a40737750ef26f44e5819c4b7ab.webp",
               "url": "assets/capas/6bcea87435df7b78b158ebbffcbb0ea4.webp"
             },
             {
@@ -4495,12 +4594,13 @@
     },
     "git-repositorio-local": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "README.md": {
           "images": [
             {
               "alt": "Arquitetura do Projeto",
+              "small": "assets/capas/3e9445b1044dedc021adbe3ff5b700d2.webp",
               "url": "assets/capas/7259494dac24d5b5df8c3178341940eb.webp"
             },
             {
@@ -4549,12 +4649,13 @@
     },
     "github-inicio": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "README.md": {
           "images": [
             {
               "alt": "Github",
+              "small": "assets/capas/89cc06b249cd82caaf2a2932d59d8eca.webp",
               "url": "assets/capas/f19ece6316611954a63f013558dffce4.webp"
             },
             {
@@ -4575,12 +4676,13 @@
     },
     "iac-infrastructure-as-code": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "README.md": {
           "images": [
             {
               "alt": "Capa do Projeto",
+              "small": "assets/capas/9d28e87c7078a40f392fe74199281d0d.webp",
               "url": "assets/capas/53c5ae23e9981142563cb3f1a4c743cb.webp"
             },
             {
@@ -4605,12 +4707,13 @@
     },
     "infrastructure-as-code-filmes-aws": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "README.md": {
           "images": [
             {
               "alt": "Github",
+              "small": "assets/capas/8d33f142275db99afbb707babda273d7.webp",
               "url": "assets/capas/38f264ec7ec6f9974cafaab6ab247fca.webp"
             },
             {
@@ -4635,12 +4738,13 @@
     },
     "terraform-modulo-01-primeiro-site": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "README.md": {
           "images": [
             {
               "alt": "Capa do módulo",
+              "small": "assets/capas/e7e3126a59a7da2efdb6efc6d9517e45.webp",
               "url": "assets/capas/528b59823fbbd9f28bab1bef0355a787.webp"
             },
             {
@@ -4684,6 +4788,7 @@
           "images": [
             {
               "alt": "Arquitetura do módulo",
+              "small": "assets/capas/df2fa09308f9a08a855e0e58ecce242a.webp",
               "url": "assets/capas/05922361b5fb2d358dd2b798d44c064b.webp"
             },
             {
@@ -4715,6 +4820,7 @@
           "images": [
             {
               "alt": "Login via SSO e confirmação da identidade com aws sts get-caller-identity",
+              "small": "assets/capas/483256cea688d445723ac1c1e4c86260.webp",
               "url": "assets/capas/ba53b9a75affa9cf474510c214d7ee9c.webp"
             },
             {
@@ -4762,12 +4868,13 @@
     },
     "terraform-modulo-02-cloudfront": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "README.md": {
           "images": [
             {
               "alt": "Capa do módulo",
+              "small": "assets/capas/ef65810947fc5098071a7ea89185f7f1.webp",
               "url": "assets/capas/ba8761c506d2f87932cef5f4413d6913.webp"
             },
             {
@@ -4811,6 +4918,7 @@
           "images": [
             {
               "alt": "Arquitetura do módulo",
+              "small": "assets/capas/0824adc859071ead92759439eabea3ca.webp",
               "url": "assets/capas/c8be962207c90c8154af1d71a0d9f9b0.webp"
             },
             {
@@ -4854,6 +4962,7 @@
           "images": [
             {
               "alt": "Saída de terraform init, fmt e validate: provider aws 6.71.0 instalado e configuração válida",
+              "small": "assets/capas/12ca09219b0b2e2b522041fb7e6f051b.webp",
               "url": "assets/capas/7691d4f1589fe5ab42ba90ea8be55651.webp"
             },
             {
@@ -4905,12 +5014,13 @@
     },
     "terraform-modulo-03-variables": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "README.md": {
           "images": [
             {
               "alt": "Capa do módulo",
+              "small": "assets/capas/5292c10e6b40be0c9f87291e5706d4ce.webp",
               "url": "assets/capas/169ec1bf1c8040351d8f2d57cfa79d71.webp"
             },
             {
@@ -4938,6 +5048,7 @@
           "images": [
             {
               "alt": "Arquitetura do módulo",
+              "small": "assets/capas/abd85e5c611a1215a82302122c2bd525.webp",
               "url": "assets/capas/063da151a00b6fe8adba34cbe1012907.webp"
             },
             {
@@ -4981,6 +5092,7 @@
           "images": [
             {
               "alt": "Terraform init executado com sucesso",
+              "small": "assets/capas/9b08b33a8faac98be2a5d988b4d2d2cc.webp",
               "url": "assets/capas/9de63d8a8c628080cc7f8689c81870be.webp"
             },
             {
@@ -5032,12 +5144,13 @@
     },
     "terraform-modulo-04-state-drift": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "README.md": {
           "images": [
             {
               "alt": "Capa do módulo",
+              "small": "assets/capas/7a7ddbcee6b01b6afe9c2bc59dc7ce5f.webp",
               "url": "assets/capas/50a614aa0116ad36f2523c5afede447b.webp"
             },
             {
@@ -5081,6 +5194,7 @@
           "images": [
             {
               "alt": "Arquitetura do módulo",
+              "small": "assets/capas/8d019eaa809d26ef5cd0a6d2eec53e27.webp",
               "url": "assets/capas/a2dab655ecb269bdf1d0eef90c9aa012.webp"
             },
             {
@@ -5124,6 +5238,7 @@
           "images": [
             {
               "alt": "Terraform apply concluído com 8 recursos adicionados e outputs",
+              "small": "assets/capas/80514a11420635cd3ef1a8e8807559a4.webp",
               "url": "assets/capas/6374ebcf5ae4078046458d80f46f5220.webp"
             },
             {
@@ -5175,12 +5290,13 @@
     },
     "terraform-modulo-05-ec2-dashboard": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "ARQUITETURA.md": {
           "images": [
             {
               "alt": "Arquitetura do módulo 05",
+              "small": "assets/capas/3d48c6d2812e3e4bd7e5e224132e7f83.webp",
               "url": "assets/capas/a5adca7d933e050ecde8080e74e844c6.webp"
             },
             {
@@ -5212,6 +5328,7 @@
           "images": [
             {
               "alt": "Listagem de VPCs e subnets com a AWS CLI",
+              "small": "assets/capas/7b0c800e91a9aac3164f970edb0b3a79.webp",
               "url": "assets/capas/618a387d5d1ad863a88e761ded480c43.webp"
             },
             {
@@ -5255,6 +5372,7 @@
           "images": [
             {
               "alt": "Capa do Módulo 05: Terraform na Prática, EC2 Server Dashboard",
+              "small": "assets/capas/09053ff2e1fef23ffbb2adb43f759b9a.webp",
               "url": "assets/capas/cb2798227536c81748e1a667455d7496.webp"
             },
             {
@@ -5281,12 +5399,13 @@
     },
     "terraform-modulo-06-cloud-gallery": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "ARQUITETURA.md": {
           "images": [
             {
               "alt": "Arquitetura do Módulo 06: S3 privado, CloudFront com OAC e domínio opcional (Route 53 e ACM)",
+              "small": "assets/capas/be6b2e80ad1360df159cfa9a21441842.webp",
               "url": "assets/capas/4e1ad108a5027a6ea1ecdf5ff8e7bd3d.webp"
             },
             {
@@ -5330,6 +5449,7 @@
           "images": [
             {
               "alt": "Login com AWS SSO e validação da identidade com sts get-caller-identity",
+              "small": "assets/capas/493d330c1a972d561789471a4a10ad83.webp",
               "url": "assets/capas/050377af078b18ab1de9340f33fc610d.webp"
             },
             {
@@ -5373,6 +5493,7 @@
           "images": [
             {
               "alt": "Capa do Módulo 06: coleções do Terraform com count, for_each e expressões for",
+              "small": "assets/capas/24d1609bd0340cc2012e4358e0616edf.webp",
               "url": "assets/capas/d665fb7cd6ebe059c8b486a2f4eb1ffd.webp"
             },
             {
@@ -5423,12 +5544,13 @@
     },
     "zabbix-codigo-status-http": {
       "branch": "main",
-      "covers_version": 1,
+      "covers_version": 2,
       "details": {
         "README.md": {
           "images": [
             {
               "alt": "HTTP Status Code",
+              "small": "assets/capas/62a6756452948b7376597290674ffaf0.webp",
               "url": "assets/capas/a34282f426a4dd1ec6ae5450cdec5197.webp"
             },
             {
