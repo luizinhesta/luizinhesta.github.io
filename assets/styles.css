@@ -52,3 +52,31 @@
 .about .author-monogram{overflow:hidden}
 .about .author-photo{width:100%;height:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:50%}
 .about .author-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+
+
+/* Links dos documentos confirmados no índice; rótulos compactos, sem URLs presumidas. */
+.card-footer{align-items:flex-start;gap:8px}
+.card-source{flex:none;padding-top:1px}
+.card-actions{display:flex;align-items:center;justify-content:flex-end;gap:5px 8px;flex-wrap:wrap;min-width:0;font-size:11px}
+.card-actions a{white-space:nowrap}
+.card-actions a+a{border-left:1px solid var(--line);padding-left:8px}
+.pagination .pagination-dot{display:inline-grid;place-items:center;min-width:28px;min-height:32px;width:28px;padding:0;border:0;background:transparent;border-radius:5px}
+.pagination .pagination-dot::before{content:"";width:8px;height:8px;border-radius:999px;background:#a1b3b0}
+.pagination .pagination-dot.active::before{background:var(--teal);width:20px}
+.pagination .pagination-dot:hover::before{background:var(--teal)}
+.feature-controls .feature-dot{display:inline-grid;place-items:center;min-width:27px;min-height:31px;padding:0;border:0;background:transparent}
+.feature-controls .feature-dot::before{content:"";width:7px;height:7px;border-radius:999px;background:#a0b5b5}
+.feature-controls .feature-dot.active{border:0;background:transparent}
+.feature-controls .feature-dot.active::before{width:19px;background:#f2b46f}
+.feature-controls .feature-dot:hover::before{background:#f2b46f}
+.author-certification{display:block;flex:none;width:118px;height:118px;object-fit:contain;margin-left:auto}
+.about-copy{min-width:0}
+@media(max-width:740px){
+ .about{display:grid;grid-template-columns:74px minmax(0,1fr);align-items:start}
+ .author-certification{grid-column:2;margin:0;width:90px;height:90px;justify-self:start}
+ .card-actions{gap:4px 6px}
+ .card-actions a+a{padding-left:6px}
+}
+@media(max-width:480px){
+ .pagination .pagination-dot{width:25px;min-width:25px}
+}

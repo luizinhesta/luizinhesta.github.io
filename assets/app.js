@@ -184,7 +184,7 @@
      img.addEventListener("error",()=>attempt(i+1),{once:true});img.src=url;
    };attempt(0);
  }
- function useDetails(cover,p,titleLink,description,footerLink){
+ function useDetails(cover,p,titleLink,description){
    const repo=repositoryMeta.get(p.repositorio.toLowerCase());if(!repo)return;
    const job=async()=>{
      if(!cover.isConnected)return;
@@ -195,7 +195,7 @@
      if(info.title){p.readmeTitle=info.title;titleLink.textContent=info.title;titleLink.title=info.title;}
      if(info.summary){p.readmeSummary=info.summary;description.textContent=info.summary;description.title=info.summary;}
      const isDoc=p.tipo==="implantacao"||p.tipo==="arquitetura";
-     if(p.tipo==="artigo"&&info.path){const url=blogUrl(repo,info.path);titleLink.href=url;footerLink.href=url;}
+     if(p.tipo==="artigo"&&info.path){const url=blogUrl(repo,info.path);titleLink.href=url;}
      const active=()=>cover.isConnected;
      const setImage=img=>{if(cover.firstElementChild)cover.firstElementChild.replaceWith(img);};
      const fallback=isDoc?async()=>{const readme=await getDetails(repo,readmePath);loadImage(readme.images,active,setImage);}:null;
@@ -211,10 +211,16 @@
    const content=element("div","card-content"),h=element("h3"),titleLink=link(p.url,p.readmeTitle||p.titulo);titleLink.title=p.readmeTitle||p.titulo;h.append(titleLink);
    const description=element("p","description",p.readmeSummary||p.descricao);description.title=p.readmeSummary||p.descricao;
    content.append(element("div","card-category",p.categoria),h,description);
-   const labels={artigo:"Ler artigo ↗",implantacao:"Ver implantação ↗",arquitetura:"Ver arquitetura ↗",projeto:"Ver projeto ↗"};
-   const foot=element("div","card-footer"),footerLink=link(p.url,labels[p.tipo]||labels.projeto);
-   foot.append(element("span","","GitHub"),footerLink);content.append(foot);article.append(cover,content);
-   useDetails(cover,p,titleLink,description,footerLink);return article;
+   const foot=element("div","card-footer"),actions=element("div","card-actions");
+   const repo=repositoryMeta.get(p.repositorio.toLowerCase());
+   const project=publicProjects.find(item=>item.repositorio===p.repositorio);
+   actions.append(link(project?.url||p.url,"Ver projeto ↗"));
+   for(const [kind,label] of [["arquitetura","Arquitetura"],["implantacao","Implantação"],["teste","Teste"]]){
+     const path=repo?.docPaths?.[kind];
+     if(repo&&safePath(path))actions.append(link(blogUrl(repo,path),label));
+   }
+   foot.append(element("span","card-source","GitHub"),actions);content.append(foot);article.append(cover,content);
+   useDetails(cover,p,titleLink,description);return article;
  }
  function fillCategories(){
    const old=category.value;category.replaceChildren(new Option("Todas as categorias","todos"));[...new Set([...categoryNames,...entries.flatMap(categoriesOf)])].sort((a,b)=>a.localeCompare(b,"pt-BR")).forEach(c=>category.add(new Option(c,c)));if([...category.options].some(o=>o.value===old))category.value=old;
@@ -231,11 +237,12 @@
      return b;
    };
    pagination.append(button("← Anterior",currentPage-1,currentPage===1,false,"Página anterior"));
-   const numbers=pages<=7?Array.from({length:pages},(_,i)=>i+1):[...new Set([1,pages,currentPage-1,currentPage,currentPage+1].filter(n=>n>=1&&n<=pages))].sort((a,b)=>a-b);
+   const numbers=pages<=20?Array.from({length:pages},(_,i)=>i+1):[...new Set([1,pages,currentPage-1,currentPage,currentPage+1].filter(n=>n>=1&&n<=pages))].sort((a,b)=>a-b);
    let last=0;
    for(const n of numbers){
      if(last&&n-last>1)pagination.append(element("span","pagination-ellipsis","…"));
-     pagination.append(button(String(n),n,false,n===currentPage,"Página "+n));last=n;
+     const dot=button("",n,false,n===currentPage,"Página "+n);
+     dot.classList.add("pagination-dot");dot.title="Página "+n;pagination.append(dot);last=n;
    }
    pagination.append(button("Próxima →",currentPage+1,currentPage===pages,false,"Próxima página"));
  }
@@ -297,6 +304,7 @@
      if(base==="readme"){type="readme";priority=8;}
      else if(/^(?:arquitetura|architecture)(?:[-(].*)?$/.test(base)){type="arquitetura";priority=base==="arquitetura"||base==="architecture"?8:3;}
      else if(/^(?:implantacao|deployment|deploy|implementation)(?:[-(].*)?$/.test(base)){type="implantacao";priority=base==="implantacao"||base==="deployment"?8:3;}
+     else if(/^(?:testes?|tests?|testing)(?:[-(].*)?$/.test(base)){type="teste";priority=/^(?:testes?|tests?|testing)$/.test(base)?8:3;}
      else continue;
      if(path.split("/").length===1)priority+=4;else if(/^docs?\//i.test(path))priority+=3;else if(type==="readme"&&!/^\.github\//i.test(path))continue;
      if(!chosen[type]||priority>score[type]){chosen[type]=path;score[type]=priority;}
@@ -320,7 +328,7 @@
    entries=[...publicProjects,...documentEntries];fillCategories();render();
  }
  async function findPaths(repo){
-   const cacheKey="inhesta:doc-paths:v1:"+config.usuarioGithub+"/"+repo.name,revision=repo.pushed_at||"";
+   const cacheKey="inhesta:doc-paths:v2:"+config.usuarioGithub+"/"+repo.name,revision=repo.pushed_at||"";
    try{const cached=JSON.parse(localStorage.getItem(cacheKey));if(cached?.revision===revision&&Date.now()<cached.expires&&cached.paths)return cached.paths;}catch{}
    const response=await fetch("https://api.github.com/repos/"+encodeURIComponent(config.usuarioGithub)+"/"+encodeURIComponent(repo.name)+"/git/trees/"+encodeURIComponent(repo.default_branch||"main")+"?recursive=1",{headers:{"Accept":"application/vnd.github+json"},signal:AbortSignal.timeout(7000)});
    if(response.status===403||response.status===429)throw new Error("LIMIT");
@@ -356,7 +364,7 @@
    createFeatureLink($("feature-live"),live,"Abrir aplicação ↗");
    featureDots.replaceChildren();
    featured.forEach((item,i)=>{
-     const dot=element("button","feature-dot"+(i===featurePosition?" active":""),String(i+1));dot.type="button";dot.setAttribute("aria-label","Destaque "+(i+1));if(i===featurePosition)dot.setAttribute("aria-current","true");
+     const dot=element("button","feature-dot"+(i===featurePosition?" active":""),"");dot.title="Destaque "+(i+1);dot.type="button";dot.setAttribute("aria-label","Destaque "+(i+1));if(i===featurePosition)dot.setAttribute("aria-current","true");
      dot.addEventListener("click",()=>{featurePosition=i;drawFeature();restartFeature();});featureDots.append(dot);
    });
    featureControls.hidden=featured.length<2;

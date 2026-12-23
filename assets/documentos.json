@@ -337,8 +337,10 @@
       "paths": {
         "arquitetura": "ARQUITETURA.md",
         "implantacao": "IMPLANTACAO.md",
-        "readme": "README.md"
+        "readme": "README.md",
+        "teste": "TESTES.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-10-04T20:43:08Z"
     },
     "AWS-Certificate-Manager": {
@@ -346,8 +348,10 @@
       "paths": {
         "arquitetura": "ARQUITETURA.md",
         "implantacao": "IMPLANTACAO.md",
-        "readme": "README.md"
+        "readme": "README.md",
+        "teste": "TESTES.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-10-25T19:31:32Z"
     },
     "AWS-Cloud-Trail": {
@@ -355,6 +359,7 @@
       "paths": {
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-07-06T00:41:05Z"
     },
     "AWS-DynamoDB-Backup-Recovery": {
@@ -362,8 +367,10 @@
       "paths": {
         "arquitetura": "ARQUITETURA.md",
         "implantacao": "IMPLANTACAO.md",
-        "readme": "README.md"
+        "readme": "README.md",
+        "teste": "TESTES.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-12-20T14:31:41Z"
     },
     "AWS-Elastic-Beanstalk": {
@@ -372,6 +379,7 @@
         "implantacao": "IMPLANTACAO-AWS.md",
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-08-10T23:05:41Z"
     },
     "AWS-KMS": {
@@ -380,6 +388,7 @@
         "implantacao": "IMPLANTACAO.md",
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-07-26T23:17:10Z"
     },
     "AWS-Network-Load-Balancer": {
@@ -389,6 +398,7 @@
         "implantacao": "IMPLANTACAO.md",
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-08-16T21:35:10Z"
     },
     "AWS-Organizations-na-Pratica": {
@@ -396,6 +406,7 @@
       "paths": {
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-01-30T23:46:38Z"
     },
     "AWS-Secrets-Manager": {
@@ -403,8 +414,10 @@
       "paths": {
         "arquitetura": "ARQUITETURA.md",
         "implantacao": "IMPLANTACAO.md",
-        "readme": "README.md"
+        "readme": "README.md",
+        "teste": "TESTES.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-10-29T01:09:00Z"
     },
     "AWS-Step-Functions": {
@@ -414,6 +427,7 @@
         "implantacao": "IMPLANTACAO.md",
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-11-22T19:18:53Z"
     },
     "AWS-Storage-Gateway": {
@@ -423,6 +437,7 @@
         "implantacao": "implantacao-windows.md",
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-08-04T00:59:32Z"
     },
     "AWS-Systems-Manager": {
@@ -432,6 +447,7 @@
         "implantacao": "IMPLANTACAO.md",
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-11-01T22:25:59Z"
     },
     "AWS-Transfer-Family-Chave-SSH": {
@@ -439,8 +455,10 @@
       "paths": {
         "arquitetura": "ARQUITETURA.md",
         "implantacao": "IMPLANTACAO.md",
-        "readme": "README.md"
+        "readme": "README.md",
+        "teste": "TESTE.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-11-29T01:49:45Z"
     },
     "AWS-Transfer-Family_-_Lambda-Secrets-Manager": {
@@ -448,8 +466,10 @@
       "paths": {
         "arquitetura": "ARQUITETURA.md",
         "implantacao": "IMPLANTACAO.md",
-        "readme": "README.md"
+        "readme": "README.md",
+        "teste": "TESTE.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-11-29T23:03:21Z"
     },
     "AWS-Trusted-Advisor": {
@@ -457,6 +477,7 @@
       "paths": {
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-06-24T19:41:19Z"
     },
     "AWS-VPC-Endpoints": {
@@ -466,6 +487,7 @@
         "implantacao": "IMPLANTACAO.md",
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-10-16T02:55:06Z"
     },
     "AWS-VPN-Site-to-Site-para-PfSense": {
@@ -473,6 +495,7 @@
       "paths": {
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-01-30T16:39:24Z"
     },
     "AWS-WAF-com-APIGateway": {
@@ -480,8 +503,10 @@
       "paths": {
         "arquitetura": "ARQUITETURA.md",
         "implantacao": "IMPLANTACAO.md",
-        "readme": "README.md"
+        "readme": "README.md",
+        "teste": "TESTES.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-09-19T10:43:20Z"
     },
     "AWS-WAF-com-Application-Load-Balancer": {
@@ -491,6 +516,7 @@
         "implantacao": "IMPLANTACAO.md",
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-09-13T20:15:30Z"
     },
     "AWS-WAF-com-CloudFront": {
@@ -500,6 +526,7 @@
         "implantacao": "IMPLANTACAO.md",
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-09-08T19:09:40Z"
     },
     "AWS-Well-Architected-Tool": {
@@ -507,6 +534,7 @@
       "paths": {
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-06-21T22:19:00Z"
     },
     "Amazon-APIGateway": {
@@ -514,6 +542,7 @@
       "paths": {
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-05-17T22:22:13Z"
     },
     "Amazon-Aurora-Resilience": {
@@ -521,8 +550,10 @@
       "paths": {
         "arquitetura": "ARQUITETURA.md",
         "implantacao": "IMPLANTACAO.md",
-        "readme": "README.md"
+        "readme": "README.md",
+        "teste": "TESTES.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-09-26T14:13:07Z"
     },
     "Amazon-Bedrock-Chat-IA": {
@@ -530,6 +561,7 @@
       "paths": {
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-05-25T00:34:40Z"
     },
     "Amazon-Bedrock-Transcribe-Polly": {
@@ -538,6 +570,7 @@
         "arquitetura": "arquitetura.md",
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-09-03T00:22:21Z"
     },
     "Amazon-CloudFront": {
@@ -545,6 +578,7 @@
       "paths": {
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-04-16T01:03:38Z"
     },
     "Amazon-CloudWatch": {
@@ -552,6 +586,7 @@
       "paths": {
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-06-04T23:38:49Z"
     },
     "Amazon-CloudWatch-2": {
@@ -559,6 +594,7 @@
       "paths": {
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-06-07T23:30:14Z"
     },
     "Amazon-CloudWatch-3": {
@@ -566,6 +602,7 @@
       "paths": {
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-06-21T22:12:00Z"
     },
     "Amazon-Cognito": {
@@ -575,6 +612,7 @@
         "implantacao": "IMPLANTACAO-AWS.md",
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-08-21T01:41:29Z"
     },
     "Amazon-Data-Firehose": {
@@ -584,6 +622,7 @@
         "implantacao": "IMPLANTACAO.md",
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-11-15T22:45:40Z"
     },
     "Amazon-DynamoDB": {
@@ -591,6 +630,7 @@
       "paths": {
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-05-25T00:22:55Z"
     },
     "Amazon-DynamoDB-Global-Tables": {
@@ -598,8 +638,10 @@
       "paths": {
         "arquitetura": "ARQUITETURA.md",
         "implantacao": "IMPLANTACAO.md",
-        "readme": "README.md"
+        "readme": "README.md",
+        "teste": "TESTES.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-12-20T14:56:02Z"
     },
     "Amazon-DynamoDB-Recovery": {
@@ -607,8 +649,10 @@
       "paths": {
         "arquitetura": "ARQUITETURA.md",
         "implantacao": "IMPLANTACAO.md",
-        "readme": "README.md"
+        "readme": "README.md",
+        "teste": "TESTES.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-09-27T01:26:04Z"
     },
     "Amazon-ECR": {
@@ -616,6 +660,7 @@
       "paths": {
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-02-19T03:06:39Z"
     },
     "Amazon-ECS": {
@@ -623,6 +668,7 @@
       "paths": {
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-03-30T01:48:00Z"
     },
     "Amazon-ElastiCache": {
@@ -632,6 +678,7 @@
         "implantacao": "IMPLANTACAO-AWS.md",
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-08-26T18:45:25Z"
     },
     "Amazon-EventBridge": {
@@ -639,8 +686,10 @@
       "paths": {
         "arquitetura": "ARQUITETURA.md",
         "implantacao": "IMPLANTACAO.md",
-        "readme": "README.md"
+        "readme": "README.md",
+        "teste": "TESTE.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-11-15T22:38:49Z"
     },
     "Amazon-Inspector": {
@@ -648,6 +697,7 @@
       "paths": {
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-07-04T12:53:48Z"
     },
     "Amazon-Kinesis-Data-Streams": {
@@ -657,6 +707,7 @@
         "implantacao": "IMPLANTACAO.md",
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-11-15T22:38:03Z"
     },
     "Amazon-Lambda": {
@@ -664,6 +715,7 @@
       "paths": {
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-04-29T17:01:39Z"
     },
     "Amazon-RDS": {
@@ -671,6 +723,7 @@
       "paths": {
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-02-11T01:31:38Z"
     },
     "Amazon-RDS-Resilience": {
@@ -678,8 +731,10 @@
       "paths": {
         "arquitetura": "ARQUITETURA.md",
         "implantacao": "IMPLANTACAO.md",
-        "readme": "README.md"
+        "readme": "README.md",
+        "teste": "TESTES.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-09-20T18:55:40Z"
     },
     "Amazon-Route-53-na-pratica": {
@@ -687,8 +742,10 @@
       "paths": {
         "arquitetura": "ARQUITETURA.md",
         "implantacao": "IMPLANTACAO.md",
-        "readme": "README.md"
+        "readme": "README.md",
+        "teste": "TESTE.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-12-01T15:17:58Z"
     },
     "Amazon-Route53-AWSCertificateManager": {
@@ -696,6 +753,7 @@
       "paths": {
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-04-12T23:20:45Z"
     },
     "Amazon-S3": {
@@ -703,6 +761,7 @@
       "paths": {
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-04-12T22:38:48Z"
     },
     "Amazon-S3-Armazenamento": {
@@ -712,6 +771,7 @@
         "implantacao": "IMPLANTACAO.md",
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-08-03T23:26:08Z"
     },
     "Amazon-S3-Cofre-de-documentos-Seguro": {
@@ -719,8 +779,10 @@
       "paths": {
         "arquitetura": "ARQUITETURA.md",
         "implantacao": "IMPLANTACAO.md",
-        "readme": "README.md"
+        "readme": "README.md",
+        "teste": "TESTES.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-09-19T11:54:42Z"
     },
     "Amazon-SNS": {
@@ -729,6 +791,7 @@
         "implantacao": "IMPLANTACAO.md",
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-07-21T16:10:47Z"
     },
     "Amazon-SNS-2": {
@@ -736,8 +799,10 @@
       "paths": {
         "arquitetura": "ARQUITETURA.md",
         "implantacao": "IMPLANTACAO.md",
-        "readme": "README.md"
+        "readme": "README.md",
+        "teste": "TESTES.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-10-18T23:28:58Z"
     },
     "Amazon-SQS": {
@@ -745,6 +810,7 @@
       "paths": {
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-07-19T22:54:08Z"
     },
     "Amazon-SQS-2": {
@@ -752,8 +818,10 @@
       "paths": {
         "arquitetura": "ARQUITETURA.md",
         "implantacao": "IMPLANTACAO.md",
-        "readme": "README.md"
+        "readme": "README.md",
+        "teste": "TESTES.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-10-16T18:45:40Z"
     },
     "Amazon_RDS_e_AWS_Backup": {
@@ -763,6 +831,7 @@
         "implantacao": "IMPLANTACAO.md",
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-08-30T21:34:57Z"
     },
     "IAM-Roles-VS-Policies": {
@@ -770,6 +839,7 @@
       "paths": {
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-03-15T17:14:02Z"
     },
     "Pipeline-CI-CD-Jenkins-e-Docker": {
@@ -777,6 +847,7 @@
       "paths": {
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-01-18T16:36:52Z"
     },
     "Projeto-CloudTreinamentoMeuSite": {
@@ -784,6 +855,7 @@
       "paths": {
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-07-28T01:31:15Z"
     },
     "aws-delivery-online": {
@@ -791,6 +863,7 @@
       "paths": {
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2025-11-27T22:51:56Z"
     },
     "aws-delivery-online-Project2": {
@@ -798,6 +871,7 @@
       "paths": {
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2025-12-14T19:07:34Z"
     },
     "aws-zabbix-grafana": {
@@ -805,6 +879,7 @@
       "paths": {
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2025-11-21T22:58:33Z"
     },
     "git-branch-codecommit": {
@@ -812,6 +887,7 @@
       "paths": {
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-03-06T22:20:10Z"
     },
     "git-repositorio-local": {
@@ -819,6 +895,7 @@
       "paths": {
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-02-07T00:25:30Z"
     },
     "github-inicio": {
@@ -826,6 +903,7 @@
       "paths": {
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-04-29T15:53:38Z"
     },
     "iac-infrastructure-as-code": {
@@ -833,6 +911,7 @@
       "paths": {
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-03-22T17:10:37Z"
     },
     "infrastructure-as-code-filmes-aws": {
@@ -840,6 +919,7 @@
       "paths": {
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-05-03T21:29:24Z"
     },
     "terraform-modulo-01-primeiro-site": {
@@ -847,8 +927,10 @@
       "paths": {
         "arquitetura": "docs/ARQUITETURA.md",
         "implantacao": "docs/IMPLANTACAO.md",
-        "readme": "README.md"
+        "readme": "README.md",
+        "teste": "docs/TESTES.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-11-03T00:01:20Z"
     },
     "terraform-modulo-02-cloudfront": {
@@ -856,8 +938,10 @@
       "paths": {
         "arquitetura": "docs/ARQUITETURA.md",
         "implantacao": "docs/IMPLANTACAO.md",
-        "readme": "README.md"
+        "readme": "README.md",
+        "teste": "docs/TESTES.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-11-03T00:00:53Z"
     },
     "terraform-modulo-03-variables": {
@@ -865,8 +949,10 @@
       "paths": {
         "arquitetura": "docs/ARQUITETURA.md",
         "implantacao": "docs/IMPLANTACAO.md",
-        "readme": "README.md"
+        "readme": "README.md",
+        "teste": "docs/TESTES.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-11-03T00:00:31Z"
     },
     "terraform-modulo-04-state-drift": {
@@ -874,8 +960,10 @@
       "paths": {
         "arquitetura": "docs/ARQUITETURA.md",
         "implantacao": "docs/IMPLANTACAO.md",
-        "readme": "README.md"
+        "readme": "README.md",
+        "teste": "docs/TESTES.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-11-03T00:00:07Z"
     },
     "terraform-modulo-05-ec2-dashboard": {
@@ -885,6 +973,7 @@
         "implantacao": "IMPLANTACAO.md",
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-11-13T01:27:41Z"
     },
     "terraform-modulo-06-cloud-gallery": {
@@ -894,6 +983,7 @@
         "implantacao": "IMPLANTACAO.md",
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-11-13T01:31:43Z"
     },
     "zabbix-codigo-status-http": {
@@ -901,6 +991,7 @@
       "paths": {
         "readme": "README.md"
       },
+      "paths_version": 2,
       "pushed_at": "2026-03-01T23:40:48Z"
     }
   },

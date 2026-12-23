@@ -53,6 +53,8 @@ def classify(paths):
             key, score = "arquitetura", 8 if base in ("arquitetura", "architecture") else 3
         elif re.fullmatch(r"(?:implantacao|deployment|deploy|implementation)(?:[-(].*)?", base):
             key, score = "implantacao", 8 if base in ("implantacao", "deployment") else 3
+        elif re.fullmatch(r"(?:testes?|tests?|testing)(?:[-(].*)?", base):
+            key, score = "teste", 8 if re.fullmatch(r"testes?|tests?|testing", base) else 3
         else:
             continue
         if "/" not in path:
@@ -235,13 +237,13 @@ def main():
         revision = repo.get("pushed_at") or ""
         branch = repo.get("default_branch") or "main"
         cached = previous.get("repos", {}).get(name, {})
-        if cached.get("pushed_at") == revision and cached.get("branch") == branch and isinstance(cached.get("paths"), dict):
+        if cached.get("pushed_at") == revision and cached.get("branch") == branch and cached.get("paths_version") == 2 and isinstance(cached.get("paths"), dict):
             index[name] = cached
             continue
         try:
             tree = github_api(f"/repos/{OWNER}/{urllib.parse.quote(name, safe='')}/git/trees/{urllib.parse.quote(branch, safe='')}?recursive=1")
             paths = classify([e["path"] for e in tree.get("tree", []) if e.get("type") == "blob"])
-            index[name] = {"pushed_at": revision, "branch": branch, "paths": paths}
+            index[name] = {"pushed_at": revision, "branch": branch, "paths_version": 2, "paths": paths}
         except (urllib.error.URLError, TimeoutError, KeyError, ValueError) as exc:
             print(f"Documento indisponível para {name}: {type(exc).__name__}", file=sys.stderr)
     try:
