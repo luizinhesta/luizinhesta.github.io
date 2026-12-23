@@ -237,12 +237,11 @@
      return b;
    };
    pagination.append(button("← Anterior",currentPage-1,currentPage===1,false,"Página anterior"));
-   const numbers=pages<=20?Array.from({length:pages},(_,i)=>i+1):[...new Set([1,pages,currentPage-1,currentPage,currentPage+1].filter(n=>n>=1&&n<=pages))].sort((a,b)=>a-b);
+   const numbers=pages<=7?Array.from({length:pages},(_,i)=>i+1):[...new Set([1,pages,currentPage-1,currentPage,currentPage+1].filter(n=>n>=1&&n<=pages))].sort((a,b)=>a-b);
    let last=0;
    for(const n of numbers){
      if(last&&n-last>1)pagination.append(element("span","pagination-ellipsis","…"));
-     const dot=button("",n,false,n===currentPage,"Página "+n);
-     dot.classList.add("pagination-dot");dot.title="Página "+n;pagination.append(dot);last=n;
+     pagination.append(button(String(n),n,false,n===currentPage,"Página "+n));last=n;
    }
    pagination.append(button("Próxima →",currentPage+1,currentPage===pages,false,"Próxima página"));
  }
