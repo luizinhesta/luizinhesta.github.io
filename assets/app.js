@@ -174,7 +174,8 @@
    }).catch(()=>({title:"",summary:"",path:"",images:[]}));
    coverPromises.set(promiseKey,promise);return promise;
  }
- function loadImage(images,stillActive,onReady,fallback){
+ function loadImage(images,stillActive,onReady,fallback,card=false){
+   if(card)images=images.flatMap(i=>i.small&&/^assets\/capas\/[a-f0-9]{32}\.webp$/.test(i.small)?[{...i,url:i.small},i]:[i]);
    const attempt=i=>{
      if(!stillActive())return;
      if(i>=images.length){if(fallback)fallback();return;}
@@ -199,8 +200,8 @@
      if(p.tipo==="artigo"&&info.path){const url=blogUrl(repo,info.path);titleLink.href=url;}
      const active=()=>cover.isConnected;
      const setImage=img=>{if(cover.firstElementChild)cover.firstElementChild.replaceWith(img);};
-     const fallback=isDoc?async()=>{const readme=await getDetails(repo,readmePath);loadImage(readme.images,active,setImage);}:null;
-     loadImage(info.images,active,setImage,fallback);
+     const fallback=isDoc?async()=>{const readme=await getDetails(repo,readmePath);loadImage(readme.images,active,setImage,null,true);}:null;
+     loadImage(info.images,active,setImage,fallback,true);
    };
    if(coverObserver){coverJobs.set(cover,job);coverObserver.observe(cover);}else Promise.resolve().then(job);
  }
