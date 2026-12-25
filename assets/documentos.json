@@ -140,6 +140,9 @@
     "Amazon-RDS-Resilience": [
       "Databases"
     ],
+    "Amazon-Rekognition": [
+      "Inteligência Artificial"
+    ],
     "Amazon-Route-53-na-pratica": [
       "Networking"
     ],
@@ -301,6 +304,7 @@
     "Amazon-Lambda",
     "Amazon-RDS",
     "Amazon-RDS-Resilience",
+    "Amazon-Rekognition",
     "Amazon-Route-53-na-pratica",
     "Amazon-Route53-AWSCertificateManager",
     "Amazon-S3",
@@ -3543,6 +3547,108 @@
       },
       "paths_version": 2,
       "pushed_at": "2026-09-20T18:55:40Z"
+    },
+    "Amazon-Rekognition": {
+      "branch": "main",
+      "covers_version": 2,
+      "details": {
+        "IMPLANTACAO.md": {
+          "images": [
+            {
+              "alt": "Buckets arv-frontend e arv-processamento criados em us-east-1",
+              "small": "assets/capas/5ce8634297a94d1404a42b303109c50f.webp",
+              "url": "assets/capas/6db7c33715d4f1105a3a3a7dabe52ce9.webp"
+            },
+            {
+              "alt": "Buckets arv-frontend e arv-processamento criados em us-east-1",
+              "url": "https://raw.githubusercontent.com/luizinhesta/Amazon-Rekognition/main/imagens/imagem%20(6).png"
+            },
+            {
+              "alt": "Bucket de processamento com as pastas portraits/, results/ e uploads/",
+              "url": "https://raw.githubusercontent.com/luizinhesta/Amazon-Rekognition/main/imagens/imagem%20(15).png"
+            },
+            {
+              "alt": "Zona hospedada no Route 53 com o registro do site",
+              "url": "https://raw.githubusercontent.com/luizinhesta/Amazon-Rekognition/main/imagens/imagem%20(4).png"
+            },
+            {
+              "alt": "Registro do tipo A com alias apontando para a distribuição do CloudFront",
+              "url": "https://raw.githubusercontent.com/luizinhesta/Amazon-Rekognition/main/imagens/imagem%20(13).png"
+            },
+            {
+              "alt": "Distribuição do CloudFront habilitada, com o domínio alternativo e a origem no bucket do frontend",
+              "url": "https://raw.githubusercontent.com/luizinhesta/Amazon-Rekognition/main/imagens/imagem%20(17).png"
+            },
+            {
+              "alt": "Detalhes da distribuição: domínio cloudfront.net, domínio próprio ativo e página inicial index.html",
+              "url": "https://raw.githubusercontent.com/luizinhesta/Amazon-Rekognition/main/imagens/imagem%20(7).png"
+            },
+            {
+              "alt": "Tabela arv-status ativa, com chave de partição videoId e capacidade sob demanda",
+              "url": "https://raw.githubusercontent.com/luizinhesta/Amazon-Rekognition/main/imagens/imagem%20(12).png"
+            },
+            {
+              "alt": "Os quatro papéis IAM do projeto: três das Lambdas e um do Rekognition",
+              "url": "https://raw.githubusercontent.com/luizinhesta/Amazon-Rekognition/main/imagens/imagem%20(5).png"
+            }
+          ],
+          "path": "IMPLANTACAO.md",
+          "summary": "Este guia descreve, passo a passo, como implantar a aplicação AI Movie Recognition – Amazon Rekognition usando somente o Console de Gerenciamento da AWS. Não existe CloudFormation, Terraform, CDK nem script que crie recursos na conta. Tudo é criado por você, na ordem abaixo.",
+          "title": "Implantação manual pelo console da AWS"
+        },
+        "README.md": {
+          "images": [
+            {
+              "alt": "Capa do projeto: Amazon Rekognition, reconhecimento facial em vídeos",
+              "small": "assets/capas/3de11ecf99c4f45c136ae2ccd9322b83.webp",
+              "url": "assets/capas/cf14d0fab54369ab87709d87c98a31a8.webp"
+            },
+            {
+              "alt": "Capa do projeto: Amazon Rekognition, reconhecimento facial em vídeos",
+              "url": "https://raw.githubusercontent.com/luizinhesta/Amazon-Rekognition/main/imagens/capa-amazon-rekognition-v4.png"
+            },
+            {
+              "alt": "Demonstração do site em funcionamento: envio do vídeo, atores reconhecidos e galeria",
+              "url": "https://raw.githubusercontent.com/luizinhesta/Amazon-Rekognition/main/imagens/amazon-rekognition-explicacao.gif"
+            },
+            {
+              "alt": "Visão geral da arquitetura didática do projeto",
+              "url": "https://raw.githubusercontent.com/luizinhesta/Amazon-Rekognition/main/imagens/imagem%20(1).png"
+            },
+            {
+              "alt": "Samuel L. Jackson reconhecido com 98,6% de confiança, e um rosto sem identificação marcado em vermelho",
+              "url": "https://raw.githubusercontent.com/luizinhesta/Amazon-Rekognition/main/imagens/imagem%20(26).png"
+            },
+            {
+              "alt": "Diagrama da arquitetura AWS",
+              "url": "https://raw.githubusercontent.com/luizinhesta/Amazon-Rekognition/main/imagens/imagem%20(2).png"
+            },
+            {
+              "alt": "Papel IAM da função API com permissões restritas",
+              "url": "https://raw.githubusercontent.com/luizinhesta/Amazon-Rekognition/main/imagens/imagem%20(14).png"
+            },
+            {
+              "alt": "Galeria com 10 atores reconhecidos em um trailer",
+              "url": "https://raw.githubusercontent.com/luizinhesta/Amazon-Rekognition/main/imagens/imagem%20(27).png"
+            },
+            {
+              "alt": "Peter Dinklage reconhecido, com os outros rostos da cena marcados como Não identificado",
+              "url": "https://raw.githubusercontent.com/luizinhesta/Amazon-Rekognition/main/imagens/imagem%20(30).png"
+            }
+          ],
+          "path": "README.md",
+          "summary": "Você envia um trailer de filme, espera alguns instantes e o site mostra, em cima do vídeo, quem aparece em cada cena. Rostos reconhecidos ganham um retângulo verde com o nome do ator. Rostos que a IA não consegue identificar ganham um retângulo vermelho. Ao lado, uma galeria vai juntando todos os atores encontrados.",
+          "title": "Amazon Rekognition: Reconhecimento Facial em Vídeos"
+        }
+      },
+      "paths": {
+        "arquitetura": "ARQUITETURA.md",
+        "implantacao": "IMPLANTACAO.md",
+        "readme": "README.md",
+        "teste": "TESTES.md"
+      },
+      "paths_version": 2,
+      "pushed_at": "2026-12-25T23:26:11Z"
     },
     "Amazon-Route-53-na-pratica": {
       "branch": "main",
