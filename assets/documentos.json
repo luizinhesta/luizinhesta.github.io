@@ -3552,6 +3552,26 @@
       "branch": "main",
       "covers_version": 2,
       "details": {
+        "ARQUITETURA.md": {
+          "images": [
+            {
+              "alt": "Diagrama da arquitetura AWS do AI Movie Recognition na região us-east-1",
+              "small": "assets/capas/8f368aa42b6e714c056e7096fc9eaece.webp",
+              "url": "assets/capas/64e936439c5807a1988f286206a203f9.webp"
+            },
+            {
+              "alt": "Diagrama da arquitetura AWS do AI Movie Recognition na região us-east-1",
+              "url": "https://raw.githubusercontent.com/luizinhesta/Amazon-Rekognition/main/imagens/imagem%20(2).png"
+            },
+            {
+              "alt": "Visão didática do fluxo completo, do envio do vídeo à galeria de atores",
+              "url": "https://raw.githubusercontent.com/luizinhesta/Amazon-Rekognition/main/imagens/imagem%20(1).png"
+            }
+          ],
+          "path": "ARQUITETURA.md",
+          "summary": "Este documento descreve a arquitetura AWS do Amazon-Rekognition-Video (\"AI Movie Recognition – Amazon Rekognition\"): os componentes, o que cada um faz, os fluxos de upload, processamento e reprodução, as integrações, a segurança e as permissões IAM. Para implantar, consulte o IMPLANTACAO.md. Para validar, consulte o TESTES.md.",
+          "title": "Arquitetura"
+        },
         "IMPLANTACAO.md": {
           "images": [
             {
